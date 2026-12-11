@@ -83,18 +83,18 @@ function rnd(seed){return()=>{seed=(seed+0x6D2B79F5)|0;let t=Math.imul(seed^seed
 const R=rnd(7);
 N.forEach(n=>{const a=R()*6.283,r=120+R()*240;n.x=Math.cos(a)*r;n.y=Math.sin(a)*r;n.vx=n.vy=0;
   n.r=n.type==='extract'?16:n.type==='plant'||n.type==='system'||n.type==='inducer'?10:9});
-[['T71',-260,40],['T73',0,-200],['T75',260,40]].forEach(([id,x,y])=>{if(NID[id]){NID[id].x=x;NID[id].y=y}});
+[['T71',-380,60],['T73',0,-330],['T75',380,60]].forEach(([id,x,y])=>{if(NID[id]){NID[id].x=x;NID[id].y=y}});
 function simulate(iters){
   const ids=new Set(VN.map(n=>n.id)),es=VE.filter(e=>ids.has(e.s)&&ids.has(e.t));
   for(let k=0;k<iters;k++){
     const al=1-k/iters;
     for(let i=0;i<VN.length;i++)for(let j=i+1;j<VN.length;j++){
-      const a=VN[i],b=VN[j];let dx=a.x-b.x,dy=a.y-b.y,d2=dx*dx+dy*dy+.01;if(d2>200000)continue;
-      const d=Math.sqrt(d2),f=(5600/d2)*(.4+al*.6),fx=dx/d*f,fy=dy/d*f;a.vx+=fx;a.vy+=fy;b.vx-=fx;b.vy-=fy;
-      const m=a.r+b.r+28;if(d<m){const p=(m-d)*.06;a.vx+=dx/d*p;a.vy+=dy/d*p;b.vx-=dx/d*p;b.vy-=dy/d*p}}
+      const a=VN[i],b=VN[j];let dx=a.x-b.x,dy=a.y-b.y,d2=dx*dx+dy*dy+.01;if(d2>900000)continue;
+      const d=Math.sqrt(d2),f=((a.type==='extract'&&b.type==='extract'?600000:14000)/d2)*(.4+al*.6),fx=dx/d*f,fy=dy/d*f;a.vx+=fx;a.vy+=fy;b.vx-=fx;b.vy-=fy;
+      const m=a.r+b.r+44;if(d<m){const p=(m-d)*.06;a.vx+=dx/d*p;a.vy+=dy/d*p;b.vx-=dx/d*p;b.vy-=dy/d*p}}
     es.forEach(e=>{const a=NID[e.s],b=NID[e.t];let dx=b.x-a.x,dy=b.y-a.y;const d=Math.sqrt(dx*dx+dy*dy)||1;
-      const L=e.kind==='bt'?70:e.kind==='find'?110:90,f=(d-L)*.03;a.vx+=dx/d*f;a.vy+=dy/d*f;b.vx-=dx/d*f;b.vy-=dy/d*f});
-    VN.forEach(n=>{n.vx-=n.x*.003;n.vy-=n.y*.003;n.vx*=.8;n.vy*=.8;
+      const L=e.kind==='bt'?80:e.kind==='find'?170:110,f=(d-L)*.025;a.vx+=dx/d*f;a.vy+=dy/d*f;b.vx-=dx/d*f;b.vy-=dy/d*f});
+    VN.forEach(n=>{n.vx-=n.x*.0012;n.vy-=n.y*.0012;n.vx*=.8;n.vy*=.8;
       const s=Math.hypot(n.vx,n.vy);if(s>14){n.vx*=14/s;n.vy*=14/s}n.x+=n.vx;n.y+=n.vy});
   }
 }
@@ -212,7 +212,7 @@ function buildTypes(){
     const b=document.createElement('button');b.className='chip'+(st.papers.has(p.id)?'':' off');b.innerHTML=`${p.label}<small>${n}</small>`;b.title=p.title;
     b.onclick=()=>{st.papers.has(p.id)?st.papers.delete(p.id):st.papers.add(p.id);st.sel=null;buildTypes();refresh(1)};$('#papers').appendChild(b);$('#papers').appendChild(document.createTextNode(' '))});
 }
-function refresh(mode){compute();if(mode)simulate(mode===2?420:260);placeIso();draw();renderSide();if(mode)fit()}
+function refresh(mode){compute();if(mode)simulate(mode===2?600:320);placeIso();draw();renderSide();if(mode)fit()}
 $('#find').onchange=e=>{st.find=e.target.checked;st.sel=null;refresh(1)};
 $('#names').onchange=e=>{st.names=e.target.checked;draw()};
 $('#q').oninput=e=>{st.q=e.target.value;draw()};
