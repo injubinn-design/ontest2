@@ -298,7 +298,10 @@ h1{{margin:0;font-size:22px}}p{{margin:6px 0 0;color:#475569;font-size:14px}}mai
 .d{{font-size:13px;color:#334155;margin-top:2px}}.n{{color:#64748b}}sup{{color:#2563eb;font-size:10px;margin-left:1px}}</style>
 <header><h1>시소러스 — 같은 것을 부르는 여러 이름을 하나로</h1>
 <p>용어 {len(T)}개 · 표기 변형 {len(variant_rows)}개. 들여쓰기는 상위어→하위어(BT/NT). 표기 뒤 작은 숫자는 그 표기가 원문에 나온 논문(1=P01 부추, 2=P02 금목서)입니다. 생성 {TODAY}.</p></header>
-<main>{''.join(tree(r) for r in roots)}</main></html>"""
+<div style="padding:12px 28px 0"><input id="q" type="search" placeholder="이름 찾기 (대표어·영문·약어·표기 변형)" style="padding:8px 14px;border:1px solid #d1d5db;border-radius:8px;font:inherit;font-size:15px;width:360px"> <span id="n" style="color:#64748b;font-size:14px"></span></div>
+<main>{''.join(tree(r) for r in roots)}</main>
+<script>const rows=[...document.querySelectorAll('.t')];const q=document.getElementById('q');
+q.oninput=()=>{{const s=q.value.trim().toLowerCase();let n=0;rows.forEach(r=>{{const ok=!s||r.textContent.toLowerCase().includes(s);r.style.display=ok?'':'none';n+=ok}});document.getElementById('n').textContent=s?n+'개 일치':''}}</script></html>"""
 (HERE / "thesaurus.html").write_text(th, encoding="utf-8")
 print("thesaurus.html", len(th))
 

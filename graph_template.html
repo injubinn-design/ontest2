@@ -42,7 +42,7 @@ text{font-family:inherit;user-select:none}
 </header>
 <div class="bar" id="bar1"><span class="lbl">논문</span><span id="papers"></span><span class="lbl" style="margin-left:14px">효과 유형</span><span id="cats"></span></div>
 <div class="bar" style="border-top:0;padding-top:0">
-  <label class="ck"><input type="checkbox" id="names" checked> 선 이름 모두 보기</label>
+  <input id="q" type="search" placeholder="이름 찾기 (마커·추출물·시험계·표기 변형·문장)" style="padding:8px 14px;border:1px solid #d1d5db;border-radius:8px;font:inherit;font-size:16px;width:340px"><label class="ck"><input type="checkbox" id="names" checked> 선 이름 모두 보기</label>
   <button class="btn" id="fit">맞춤</button><button class="btn" id="reset">초기화</button>
   <span class="mini">휠 = 확대/축소 · 끌기 = 이동</span>
 </div>
@@ -64,7 +64,7 @@ const EX=byId(D.extracts), MD=byId(D.models), MK=byId(D.markers), PP=byId(D.pape
 const catOrder=Object.keys(D.cats);
 
 /* ---------- 상태 ---------- */
-const state={papers:new Set(D.papers.map(p=>p.id)), cats:new Set(catOrder), sel:null, names:true};
+const state={papers:new Set(D.papers.map(p=>p.id)), cats:new Set(catOrder), sel:null, names:true, q:''};
 
 /* ---------- 레이아웃 ---------- */
 const X={ext:0,fin:560,mk:1120,md:1640}, GAP=15;
@@ -121,8 +121,15 @@ mdList.forEach(m=>node('c',m,X.md,'start',m.label,'#475569',8));
 
 /* ---------- 필터·선택 ---------- */
 function visible(f){return state.papers.has(f.paper)&&state.cats.has(f.cat)}
+function matchSet(){
+  const q=state.q.trim().toLowerCase();if(!q)return null;const s=new Set();
+  const has=(...a)=>a.some(x=>String(x||'').toLowerCase().includes(q));
+  fs.forEach(f=>{const m=MK[f.marker],e=EX[f.extract],d=f.model?MD[f.model]:null;
+    if(has(m.label,m.en,...m.variants)||has(e.label)||(d&&has(d.label))||has(f.quote))s.add(f.id)});
+  return s;
+}
 function related(sel){
-  if(!sel)return null;const s=new Set();
+  if(!sel)return matchSet();const s=new Set();
   if(sel.t==='f')s.add(sel.id);
   else fs.forEach(f=>{if((sel.t==='e'&&f.extract===sel.id)||(sel.t==='m'&&f.marker===sel.id)||(sel.t==='d'&&f.model===sel.id))s.add(f.id)});
   return s;
@@ -154,6 +161,7 @@ function chips(){
 }
 function select(s){state.sel=s;refresh()}
 svg.addEventListener('click',()=>select(null));
+$('#q').oninput=e=>{state.q=e.target.value;state.sel=null;refresh()};
 $('#names').onchange=e=>{state.names=e.target.checked;refresh()};
 
 /* ---------- 오른쪽 패널 ---------- */
@@ -161,6 +169,9 @@ const esc=s=>String(s??'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt
 function fRow(f){return `<div class="row" data-f="${f.id}"><b>${f.paper}</b> ${esc(EX[f.extract].label.split(' · ')[0])} → <b>${SYM[f.dir]}</b> ${esc(MK[f.marker].label)} <span class="mini">${esc(f.level)}${f.model?' · '+esc(MD[f.model].label):''}</span></div>`}
 function renderSide(){
   const s=state.sel,side=$('#side');
+  if(!s&&state.q.trim()){const r=related(null);const l=fs.filter(f=>r.has(f.id)&&visible(f));
+    side.innerHTML=`<h4>검색 결과</h4><h2>“${esc(state.q)}” ${l.length}건</h2>`+(l.length?l.map(fRow).join(''):'<p>일치하는 이름이 없습니다. 영문명·약어로도 찾아 보세요.</p>');
+    side.querySelectorAll('[data-f]').forEach(r=>r.onclick=()=>select({t:'f',id:r.dataset.f}));return}
   if(!s){side.innerHTML=`<h4>읽는 법</h4><h2>점이나 선을 눌러 보세요</h2>
    <p>왼쪽부터: 식물 추출물 → <b>발견</b> → 마커·성분 → 시험계(세포·동물). 발견 하나는 한 문장의 근거에서 나온 '추출물이 이 시험계에서 이 마커를 이렇게 바꿨다'는 사실입니다.</p>
    <p>색은 효과 유형입니다. 선 이름은 <b>화살표 방향 + 측정 수준</b>(mRNA·인산화 단백질 등)입니다. <span class="dash"></span> 점선·빈 점은 PDF와 대조가 끝나지 않은 발견입니다. 지금은 없습니다.</p>
@@ -203,7 +214,7 @@ window.addEventListener('pointermove',e=>{if(!dr)return;const dx=e.clientX-dr.x,
   if(dr.m){V.x=dr.vx+dx;V.y=dr.vy+dy;apply()}});
 window.addEventListener('pointerup',()=>{svg.classList.remove('drag');setTimeout(()=>dr=null,0)});
 svg.addEventListener('click',e=>{if(dr&&dr.m)e.stopPropagation()},true);
-$('#fit').onclick=fit;$('#reset').onclick=()=>{state.papers=new Set(D.papers.map(p=>p.id));state.cats=new Set(catOrder);state.sel=null;chips();refresh();fit()};
+$('#fit').onclick=fit;$('#reset').onclick=()=>{state.papers=new Set(D.papers.map(p=>p.id));state.cats=new Set(catOrder);state.sel=null;state.q='';$('#q').value='';chips();refresh();fit()};
 window.addEventListener('resize',fit);
 chips();refresh();fit();
 </script></body></html>
