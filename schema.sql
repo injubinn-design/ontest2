@@ -37,7 +37,7 @@ CREATE TABLE finding (
   paper_id TEXT NOT NULL REFERENCES paper(paper_id),
   condition_id TEXT NOT NULL REFERENCES condition(condition_id),
   term_id TEXT NOT NULL REFERENCES term(term_id),
-  direction TEXT NOT NULL CHECK (direction IN ('up','down','ns','mix')),
+  direction TEXT NOT NULL CHECK (direction IN ('up','down','ns')),
   level TEXT, page INTEGER NOT NULL, quote TEXT NOT NULL, verified INTEGER NOT NULL CHECK (verified IN (0,1)));
 CREATE INDEX ix_finding_term ON finding(term_id);
 CREATE INDEX ix_finding_cond ON finding(condition_id);

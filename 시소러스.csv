@@ -1,24 +1,24 @@
 ﻿용어ID,분류,대표어(한),대표어(영),변형·동의어(원문 출현 문헌),상위어(BT),하위어(NT),관련어(RT),효과분류,비고
-T01,질환,근위축,muscle atrophy,muscle atrophy[논문1|논문2|논문3|논문4] | muscle wasting[논문1|논문2|논문3|논문4] | muscle loss[논문1|논문2|논문3|논문4],,근감소증(T02),덱사메타손(DEX)(T80),,단백질 분해가 합성을 넘어 근육량·섬유 크기·기능이 줄어드는 상태(논문2 서론)
-T02,질환,근감소증,sarcopenia,sarcopenia[논문1|논문2|논문3|논문4],근위축(T01),,,,연령성. 두 논문의 DEX 모델은 이것과 다름(논문1 명시)
-T03,분류,단백질 합성 경로,protein synthesis pathway,,,PI3K/Akt/mTOR 경로(T10) | p38 MAPK(T93),,단백질 합성·근분화,분류 노드
+T01,질환,근위축,muscle atrophy,muscle atrophy[논문1|논문2|논문3] | muscle wasting[논문1|논문2|논문3] | muscle loss[논문1|논문2|논문3],,근감소증(T02),덱사메타손(DEX)(T80),,단백질 분해가 합성을 넘어 근육량·섬유 크기·기능이 줄어드는 상태(논문2 서론)
+T02,질환,근감소증,sarcopenia,sarcopenia[논문1|논문2|논문3],근위축(T01),,,,연령성. 두 논문의 DEX 모델은 이것과 다름(논문1 명시)
+T03,분류,단백질 합성 경로,protein synthesis pathway,,,PI3K/Akt/mTOR 경로(T10),,단백질 합성·근분화,분류 노드
 T10,경로,PI3K/Akt/mTOR 경로,PI3K/Akt/mTOR pathway,PI3K/AKT pathway[논문1|논문2|논문3] | PI3K/Akt pathway[논문1|논문2|논문3] | PI3K/Akt/mTOR[논문1|논문2] | PI3K/AKT/mTOR[논문1|논문2],단백질 합성 경로(T03),PI3K(T11) | Akt(T12) | mTOR(T13) | p70S6K(T14) | 4EBP1(T15),FoxO3a(T23),단백질 합성·근분화,
-T11,마커,PI3K,phosphoinositide 3-kinase,PI3K[논문1|논문2|논문3|논문4] | p-PI3K[논문2] | phosphoinositide 3-kinase[논문2],PI3K/Akt/mTOR 경로(T10),,,단백질 합성·근분화,논문1: mRNA / 논문2: 인산화 단백질
-T12,마커,Akt,protein kinase B,Akt[논문1|논문2|논문3|논문4] | AKT[논문1|논문4] | p-Akt[논문2|논문3] | protein kinase B[논문2|논문3],PI3K/Akt/mTOR 경로(T10),,FoxO3a(T23),단백질 합성·근분화,"대소문자 표기만 다름(논문1 AKT, 논문2 Akt)"
+T11,마커,PI3K,phosphoinositide 3-kinase,PI3K[논문1|논문2|논문3] | p-PI3K[논문2] | phosphoinositide 3-kinase[논문2],PI3K/Akt/mTOR 경로(T10),,,단백질 합성·근분화,논문1: mRNA / 논문2: 인산화 단백질
+T12,마커,Akt,protein kinase B,Akt[논문1|논문2|논문3] | AKT[논문1] | p-Akt[논문2|논문3] | protein kinase B[논문2|논문3],PI3K/Akt/mTOR 경로(T10),,FoxO3a(T23),단백질 합성·근분화,"대소문자 표기만 다름(논문1 AKT, 논문2 Akt)"
 T13,마커,mTOR,mammalian target of rapamycin,mTOR[논문1|논문2|논문3] | p-mTOR[논문2] | mammalian target of rapamycin[논문2|논문3],PI3K/Akt/mTOR 경로(T10),,,단백질 합성·근분화,
-T14,마커,p70S6K,p70 ribosomal S6 kinase,p70S6K[논문2|논문4] | p-p70S6K[논문2] | S6K1[논문1|논문3] | p70 ribosomal S6 kinase[논문2],PI3K/Akt/mTOR 경로(T10),,,단백질 합성·근분화,S6K1 = p70S6K 는 일반 지식 기반 동일시(두 논문이 다른 표기 사용)
+T14,마커,p70S6K,p70 ribosomal S6 kinase,p70S6K[논문2] | p-p70S6K[논문2] | S6K1[논문1|논문3] | p70 ribosomal S6 kinase[논문2],PI3K/Akt/mTOR 경로(T10),,,단백질 합성·근분화,S6K1 = p70S6K 는 일반 지식 기반 동일시(두 논문이 다른 표기 사용)
 T15,마커,4EBP1,4E-binding protein 1,4EBP1[논문2] | p-4EBP1[논문2] | 4E-binding protein 1[논문2],PI3K/Akt/mTOR 경로(T10),,,단백질 합성·근분화,
-T04,분류,단백질 분해,protein degradation,,,유비퀴틴–프로테아솜계(T20) | FoxO3a(T23) | myostatin(T24) | MMP-2(T91) | MMP-9(T92),,단백질 분해,분류 노드
+T04,분류,단백질 분해,protein degradation,,,유비퀴틴–프로테아솜계(T20) | FoxO3a(T23) | myostatin(T24),,단백질 분해,분류 노드
 T20,경로,유비퀴틴–프로테아솜계,ubiquitin-proteasome system,ubiquitin proteasome system[논문1|논문3] | ubiquitin-proteasome system[논문1|논문2] | E3 ubiquitin ligase[논문1|논문2|논문3] | E3 ubiquitin ligases[논문1|논문2|논문3],단백질 분해(T04),MuRF1(T21) | atrogin-1(T22),,단백질 분해,
 T21,마커,MuRF1,muscle RING-finger protein-1,MuRF1[논문1|논문2|논문3] | MuRF-1[논문1] | muscle RING-finger protein-1[논문2] | muscle Ring-finger protein 1[논문3],유비퀴틴–프로테아솜계(T20),,FoxO3a(T23) | myostatin(T24),단백질 분해,"논문1 MuRF-1, 논문2 MuRF1"
-T22,마커,atrogin-1,muscle atrophy F-box,atrogin-1[논문1|논문2|논문3|논문4] | Atrogin-1[논문1|논문2|논문3|논문4] | muscle atrophy F-box[논문2|논문3|논문4] | MAFbx[논문3|논문4],유비퀴틴–프로테아솜계(T20),,,단백질 분해,
+T22,마커,atrogin-1,muscle atrophy F-box,atrogin-1[논문1|논문2|논문3] | Atrogin-1[논문1|논문2|논문3] | muscle atrophy F-box[논문2|논문3] | MAFbx[논문3],유비퀴틴–프로테아솜계(T20),,,단백질 분해,
 T23,마커,FoxO3a,forkhead box O3a,FoxO3a[논문2|논문3] | p-FoxO3a[논문2] | forkhead box O3a[논문2],단백질 분해(T04),,PI3K/Akt/mTOR 경로(T10) | Akt(T12) | MuRF1(T21),단백질 분해,논문2만 측정. Akt 인산화가 핵 이동을 막음
-T24,마커,myostatin,myostatin,myostatin[논문1|논문2|논문3|논문4] | Myostatin[논문1|논문2|논문3|논문4] | Mstn[논문2],단백질 분해(T04),,MuRF1(T21),단백질 분해,논문2만 측정. 논문1은 논의에서만 언급
+T24,마커,myostatin,myostatin,myostatin[논문1|논문2|논문3] | Myostatin[논문1|논문2|논문3] | Mstn[논문2],단백질 분해(T04),,MuRF1(T21),단백질 분해,논문2만 측정. 논문1은 논의에서만 언급
 T05,분류,근분화·근섬유,myogenic differentiation,,,MyoD(T31) | myogenin(T32) | MHC(T33) | 근섬유 type 2(T34),,단백질 합성·근분화,분류 노드
-T31,마커,MyoD,myoblast determination protein 1,MyoD[논문1|논문2|논문3|논문4] | myoblast determination protein[논문2|논문3],근분화·근섬유(T05),,,단백질 합성·근분화,
-T32,마커,myogenin,myogenin (MyoG),myogenin[논문1|논문2|논문3|논문4] | MyoG[논문2|논문4],근분화·근섬유(T05),,,단백질 합성·근분화,"논문1 myogenin, 논문2 MyoG"
+T31,마커,MyoD,myoblast determination protein 1,MyoD[논문1|논문2|논문3] | myoblast determination protein[논문2|논문3],근분화·근섬유(T05),,,단백질 합성·근분화,
+T32,마커,myogenin,myogenin (MyoG),myogenin[논문1|논문2|논문3] | MyoG[논문2],근분화·근섬유(T05),,,단백질 합성·근분화,"논문1 myogenin, 논문2 MyoG"
 T33,마커,MHC,myosin heavy chain,MHC[논문2] | MyHC[논문3] | myosin heavy chain[논문2|논문3],근분화·근섬유(T05),,근섬유 type 2(T34),단백질 합성·근분화,
-T34,마커,근섬유 type 2,type 2 muscle fiber (Myh2/1/4),type 2[논문1|논문4] | Myh2[논문1],근분화·근섬유(T05),,MHC(T33),단백질 합성·근분화,논문1 만 측정(Myh 계열 mRNA). MHC 와 관련어
+T34,마커,근섬유 type 2,type 2 muscle fiber (Myh2/1/4),type 2[논문1] | Myh2[논문1],근분화·근섬유(T05),,MHC(T33),단백질 합성·근분화,논문1 만 측정(Myh 계열 mRNA). MHC 와 관련어
 T06,분류,IGF-1 신호,IGF-1 signaling,,,IGF-1R(T35) | IGF-1(T36),,단백질 합성·근분화,분류 노드
 T35,마커,IGF-1R,IGF-1 receptor,IGF-1R[논문1] | IGF-1 receptor[논문1],IGF-1 신호(T06),,IGF-1(T36),단백질 합성·근분화,
 T36,마커,IGF-1,insulin-like growth factor 1,IGF-1[논문1|논문2|논문3],IGF-1 신호(T06),,IGF-1R(T35),단백질 합성·근분화,
@@ -27,24 +27,21 @@ T41,마커,CAT,catalase,CAT[논문2] | catalase[논문2],항산화 효소(T07),,
 T42,마커,SOD,superoxide dismutase,SOD[논문2] | superoxide dismutase[논문2],항산화 효소(T07),,,항산화·항염증,
 T43,마커,GPx,glutathione peroxidase,GPx[논문2] | glutathione peroxidase[논문2],항산화 효소(T07),,,항산화·항염증,
 T08,분류,염증 매개체,inflammatory mediators,,,NF-κB(T51) | TNF-α(T52) | IL-6(T53) | IL-1β(T54) | IL-10(T55),,항산화·항염증,분류 노드
-T51,마커,NF-κB,nuclear factor-kappa B,NF-κB[논문1|논문2|논문3|논문4] | p-NF-κB[논문2] | nuclear factor-kappa B[논문2],염증 매개체(T08),,TNF-α(T52) | IL-6(T53) | IL-1β(T54) | 활성산소종(ROS)(T90),항산화·항염증,논문2: 인산화 단백질
-T52,마커,TNF-α,tumor necrosis factor-alpha,TNF-α[논문1|논문2|논문3|논문4] | tumor necrosis factor-alpha[논문2],염증 매개체(T08),,NF-κB(T51) | IL-10(T55),항산화·항염증,
-T53,마커,IL-6,interleukin-6,IL-6[논문1|논문2|논문4] | interleukin-6[논문1|논문2|논문4],염증 매개체(T08),,NF-κB(T51),항산화·항염증,
+T51,마커,NF-κB,nuclear factor-kappa B,NF-κB[논문1|논문2|논문3] | p-NF-κB[논문2] | nuclear factor-kappa B[논문2],염증 매개체(T08),,TNF-α(T52) | IL-6(T53) | IL-1β(T54) | 활성산소종(ROS)(T90),항산화·항염증,논문2: 인산화 단백질
+T52,마커,TNF-α,tumor necrosis factor-alpha,TNF-α[논문1|논문2|논문3] | tumor necrosis factor-alpha[논문2],염증 매개체(T08),,NF-κB(T51) | IL-10(T55),항산화·항염증,
+T53,마커,IL-6,interleukin-6,IL-6[논문1|논문2] | interleukin-6[논문1|논문2],염증 매개체(T08),,NF-κB(T51),항산화·항염증,
 T54,마커,IL-1β,interleukin-1 beta,IL-1β[논문1|논문2] | interleukin-1 beta[논문2],염증 매개체(T08),,NF-κB(T51),항산화·항염증,
 T55,마커,IL-10,interleukin-10,IL-10[논문1],염증 매개체(T08),,TNF-α(T52),항산화·항염증,항염증 사이토카인. 논문1 만 측정
 T09,분류,근육 표현형,muscle phenotype,,,근육 무게(T61) | 근섬유 단면적(CSA)(T62) | 악력(T63) | 운동 지구력(T64) | 체중(T65) | 운동성(이동 거리·활동 시간)(T66) | 근관 직경·길이(T67) | 안전성 지표(생존율·체장·심박)(T68) | 세포 생존율(T69),,근육 형태·기능,분류 노드
-T61,마커,근육 무게,muscle weight,muscle weight[논문1|논문2] | muscle weights[논문1] | muscle mass[논문1|논문2|논문3|논문4],근육 표현형(T09),,,근육 형태·기능,
+T61,마커,근육 무게,muscle weight,muscle weight[논문1|논문2] | muscle weights[논문1] | muscle mass[논문1|논문2|논문3],근육 표현형(T09),,,근육 형태·기능,
 T62,마커,근섬유 단면적(CSA),cross-sectional area,CSA[논문1|논문2] | cross-sectional area[논문1|논문2],근육 표현형(T09),,,근육 형태·기능,
 T63,마커,악력,grip strength,grip strength[논문1|논문2],근육 표현형(T09),,,근육 형태·기능,
 T64,마커,운동 지구력,exercise capacity / endurance,running distance[논문2] | exercise endurance[논문2] | running capacity[논문2],근육 표현형(T09),,,근육 형태·기능,논문2 트레드밀
 T65,마커,체중,body weight,body weight[논문1|논문2],근육 표현형(T09),,,근육 형태·기능,
 T66,마커,운동성(이동 거리·활동 시간),locomotor activity,locomotor activity[논문3] | swimming distance[논문3] | active time[논문3],근육 표현형(T09),,,근육 형태·기능,논문3 제브라피시 행동 지표
-T67,마커,근관 직경·길이,myotube diameter and length,myotube diameter[논문1|논문3] | myotube formation[논문3|논문4] | morphological index[논문4] | myotube length[논문4],근육 표현형(T09),,,근육 형태·기능,논문3 면역형광
+T67,마커,근관 직경·길이,myotube diameter and length,myotube diameter[논문1|논문3] | myotube formation[논문3],근육 표현형(T09),,,근육 형태·기능,논문3 면역형광
 T68,마커,안전성 지표(생존율·체장·심박),"survival, body length, heart rate",survival rate[논문3] | body length[논문3] | heart rate[논문3],근육 표현형(T09),,,근육 형태·기능,논문3 제브라피시
-T69,마커,세포 생존율,cell viability,cell viability[논문1|논문3|논문4],근육 표현형(T09),,,근육 형태·기능,논문3 CCK-8
-T91,마커,MMP-2,matrix metalloproteinase-2,MMP-2[논문4] | MMP2[논문4],단백질 분해(T04),,,단백질 분해,논문4만 측정. 세포외기질 리모델링
-T92,마커,MMP-9,matrix metalloproteinase-9,MMP-9[논문4] | MMP9[논문4],단백질 분해(T04),,,단백질 분해,논문4만 측정. 세포외기질 리모델링
-T93,마커,p38 MAPK,p38 mitogen-activated protein kinase,p38 MAPK[논문4] | p-p38[논문4] | p38[논문4],단백질 합성 경로(T03),,,단백질 합성·근분화,논문4만 측정(p-p38). 인과는 미증명
+T69,마커,세포 생존율,cell viability,cell viability[논문1|논문3],근육 표현형(T09),,,근육 형태·기능,논문3 CCK-8
 T70,원료,부추,Allium tuberosum,Allium tuberosum[논문1] | garlic chives[논문1] | AT[논문1|논문3],,부추 추출물(ATE)(T71),,,
 T71,추출물,부추 추출물(ATE),Allium tuberosum extract,ATE[논문1] | Allium tuberosum extract[논문1],부추(T70),,,,50% 에탄올 추출
 T72,원료,금목서,Osmanthus fragrans,Osmanthus fragrans[논문2] | fragrant olive[논문2] | O. fragrans[논문2],,금목서 꽃 물추출물(OFWE)(T73),,,
@@ -54,12 +51,9 @@ T75,추출물,파디나 에탄올 추출물(PAE),Padina arborescens ethanolic ex
 T76,원료,파디나 아르보레센스,Padina arborescens,Padina arborescens[논문3] | P. arborescens[논문3],,파디나 에탄올 추출물(PAE)(T75),,,갈조류
 T77,성분,총페놀(TPC),total phenolic content,total phenolic content[논문1|논문3] | TPC[논문3],파디나 에탄올 추출물(PAE)(T75),,,성분,"Folin-Ciocalteu, mg GAE/g"
 T85,시험계,제브라피시 유생,zebrafish larvae,zebrafish[논문3] | Danio rerio[논문3],,,,,"논문3, 5 dpf"
-T78,원료,여주,Momordica charantia,Momordica charantia[논문4] | bitter melon[논문4] | M. charantia[논문4],,여주 추출물(MCE)(T79),,,박과
-T79,추출물,여주 추출물(MCE),Momordica charantia extract,MCE[논문4] | Momordica charantia extract[논문4],여주(T78),quercetin(T86),,,50% 에탄올 초음파 추출
-T86,성분,quercetin,quercetin,quercetin[논문4],여주 추출물(MCE)(T79),,,성분,"MCE에서 잠정 동정, 함량 미정량"
-T80,유도제,덱사메타손(DEX),dexamethasone,DEX[논문1|논문2|논문4] | DEXA[논문3] | dexamethasone[논문1|논문2|논문3|논문4],글루코코르티코이드(T81),,근위축(T01),,합성 글루코코르티코이드. 근위축 유도
+T80,유도제,덱사메타손(DEX),dexamethasone,DEX[논문1|논문2] | DEXA[논문3] | dexamethasone[논문1|논문2|논문3],글루코코르티코이드(T81),,근위축(T01),,합성 글루코코르티코이드. 근위축 유도
 T81,분류,글루코코르티코이드,glucocorticoids (GCs),GCs[논문2|논문3] | glucocorticoids[논문1|논문2|논문3] | glucocorticoid[논문1|논문2|논문3],,덱사메타손(DEX)(T80),,,T80 의 상위어
-T82,시험계,C2C12 근관세포,C2C12 myotubes,C2C12[논문1|논문2|논문3|논문4] | C2C12 myotubes[논문1|논문2|논문3|논문4] | C2C12 myotube[논문1|논문2|논문3|논문4],,,,,
+T82,시험계,C2C12 근관세포,C2C12 myotubes,C2C12[논문1|논문2|논문3] | C2C12 myotubes[논문1|논문2|논문3] | C2C12 myotube[논문1|논문2|논문3],,,,,
 T83,시험계,ICR 마우스,ICR mice,ICR mice[논문1] | ICR[논문1],,,,,논문1
 T84,시험계,C57BL/6 마우스,C57BL/6 mice,C57BL/6[논문2|논문3],,,,,논문2
 T90,개념,활성산소종(ROS),reactive oxygen species,ROS[논문2] | reactive oxygen species[논문2],,,NF-κB(T51),,"논문2 논의에서 근위축 기전으로 언급, 직접 측정은 없음"

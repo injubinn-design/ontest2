@@ -3,42 +3,42 @@
 <title>근위축 식물 추출물 — 관계 그래프</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:'Malgun Gothic','Apple SD Gothic Neo',system-ui,sans-serif;color:#3b3a36;background:#fdfbf7;height:100vh;display:flex;flex-direction:column;font-size:14px}
-#top{padding:10px 18px 8px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;border-bottom:1px solid #e8e1d2}
+body{margin:0;font-family:'Malgun Gothic','Apple SD Gothic Neo',system-ui,sans-serif;color:#111827;background:#fff;height:100vh;display:flex;flex-direction:column;font-size:14px}
+#top{padding:10px 18px 8px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;border-bottom:1px solid #e5e7eb}
 body.embed #top{display:none}
 #top h1{font-size:20px;margin:0}
 .row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:10px 18px 4px}
-.row2{padding:4px 18px 10px;border-bottom:1px solid #e8e1d2}
-input[type=search]{padding:8px 12px;border:1px solid #ddd5c3;border-radius:8px;font:inherit;font-size:14px;width:230px;background:#fffdf8;color:#3b3a36}
+.row2{padding:4px 18px 10px;border-bottom:1px solid #e5e7eb}
+input[type=search]{padding:8px 12px;border:1px solid #d1d5db;border-radius:8px;font:inherit;font-size:14px;width:230px}
 label.ck{display:inline-flex;align-items:center;gap:5px;cursor:pointer;font-size:14px;white-space:nowrap}
 label.ck i{font-style:normal;font-size:15px;line-height:1}
-.btn{border:1px solid #ddd5c3;background:#fffdf8;color:#3b3a36;border-radius:8px;padding:7px 16px;font:inherit;cursor:pointer}
-.btn:hover{background:#f3ecdc}
-.chip{border:1.5px solid #8a8579;color:#3b3a36;border-radius:999px;background:#fffdf8;padding:3px 12px;font:inherit;font-size:13px;cursor:pointer;font-weight:700}
+.btn{border:1px solid #d1d5db;background:#fff;border-radius:8px;padding:7px 16px;font:inherit;cursor:pointer}
+.btn:hover{background:#f3f4f6}
+.chip{border:1.5px solid #374151;border-radius:999px;background:#fff;padding:3px 12px;font:inherit;font-size:13px;cursor:pointer;font-weight:700}
 .chip small{font-weight:400;color:#6b7280;margin-left:4px}.chip.off{opacity:.35}
 .info{color:#4b5563;font-size:13px}
 main{flex:1;display:flex;min-height:0}
 #stage{flex:1;min-width:0;position:relative}
-svg#g{width:100%;height:100%;display:block;cursor:grab;background:#fdfbf7}
+svg#g{width:100%;height:100%;display:block;cursor:grab;background:#fff}
 svg#g.drag{cursor:grabbing}
-aside{width:410px;border-left:1px solid #e8e1d2;background:#fefdfa;padding:18px 22px;overflow:auto;line-height:1.65}
+aside{width:410px;border-left:1px solid #e5e7eb;padding:18px 22px;overflow:auto;line-height:1.65}
 aside h2{margin:6px 0 2px;font-size:21px}
 aside h3{margin:18px 0 8px;font-size:14px;color:#374151}
 .tags{display:flex;gap:6px;flex-wrap:wrap}
 .tag{border:1px solid #cbd5e1;border-radius:999px;padding:1px 10px;font-size:12px;color:#475569}
 .mini{color:#6b7280;font-size:12.5px}
 table.kv{border-collapse:collapse;width:100%;font-size:13.5px}
-table.kv td{padding:6px 8px 6px 0;border-bottom:1px solid #ebe4d4;vertical-align:top}
+table.kv td{padding:6px 8px 6px 0;border-bottom:1px solid #e5e7eb;vertical-align:top}
 table.kv td:first-child{font-weight:700;width:64px;white-space:nowrap;color:#374151}
-a.n{color:#4f72c4;text-decoration:underline;cursor:pointer}
-details.rel{margin:6px 0;border-bottom:1px solid #efe9db;padding-bottom:6px}
+a.n{color:#2563eb;text-decoration:underline;cursor:pointer}
+details.rel{margin:6px 0;border-bottom:1px solid #f1f5f9;padding-bottom:6px}
 details.rel>summary{cursor:pointer;font-size:14px;list-style:none}
 details.rel>summary::-webkit-details-marker{display:none}
 details.rel>summary:before{content:'▸ ';color:#94a3b8}details.rel[open]>summary:before{content:'▾ '}
 .ev{margin:6px 0 8px;font-size:12.5px}
 .ev .m{color:#6b7280;margin-bottom:3px}
-.ev blockquote{margin:0;padding:8px 10px;background:#f3eee2;border-radius:6px;max-height:130px;overflow:auto;color:#374151;line-height:1.55}
-mark{background:#f8e7a6;padding:0 1px}
+.ev blockquote{margin:0;padding:8px 10px;background:#f3f4f6;border-radius:6px;max-height:130px;overflow:auto;color:#374151;line-height:1.55}
+mark{background:#fde68a;padding:0 1px}
 .warn{color:#b45309;font-weight:700}
 text{font-family:inherit;user-select:none}
 </style></head><body>
@@ -50,7 +50,7 @@ text{font-family:inherit;user-select:none}
   <label class="ck"><input type="checkbox" id="names" checked> 선 이름</label>
 </div>
 <div class="row row2"><button class="btn" id="fit">전체 보기</button><span id="papers"></span><span class="info" id="iso"></span></div>
-<main><div id="stage"><svg id="g"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#bdb6a6"/></marker></defs><g id="vp"></g></svg></div><aside id="side"></aside></main>
+<main><div id="stage"><svg id="g"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9ca3af"/></marker></defs><g id="vp"></g></svg></div><aside id="side"></aside></main>
 <script>
 const D=/*__DATA__*/null;
 if(location.search.includes('embed'))document.body.classList.add('embed');
@@ -83,7 +83,7 @@ function rnd(seed){return()=>{seed=(seed+0x6D2B79F5)|0;let t=Math.imul(seed^seed
 const R=rnd(7);
 N.forEach(n=>{const a=R()*6.283,r=120+R()*240;n.x=Math.cos(a)*r;n.y=Math.sin(a)*r;n.vx=n.vy=0;
   n.r=n.type==='extract'?16:n.type==='plant'||n.type==='system'||n.type==='inducer'?10:9});
-[['T71',-380,60],['T73',0,-330],['T75',380,60],['T79',0,330]].forEach(([id,x,y])=>{if(NID[id]){NID[id].x=x;NID[id].y=y}});
+[['T71',-380,60],['T73',0,-330],['T75',380,60]].forEach(([id,x,y])=>{if(NID[id]){NID[id].x=x;NID[id].y=y}});
 function simulate(iters){
   const ids=new Set(VN.map(n=>n.id)),es=VE.filter(e=>ids.has(e.s)&&ids.has(e.t));
   for(let k=0;k<iters;k++){
@@ -107,7 +107,7 @@ function placeIso(){
 const svg=$('#g'),vp=$('#vp'),gE=el('g',{},vp),gN=el('g',{},vp);
 const poly=pts=>pts.map(p=>p.join(',')).join(' ');
 function shape(g,t,r,color){
-  const a={fill:color,stroke:'#fdfbf7','stroke-width':1.4};
+  const a={fill:color,stroke:'#fff','stroke-width':1.2};
   if(t==='square')return el('rect',{x:-r,y:-r,width:2*r,height:2*r,rx:2,...a},g);
   if(t==='circle')return el('circle',{r,...a},g);
   if(t==='diamond')return el('polygon',{points:poly([[0,-r*1.2],[r*1.2,0],[0,r*1.2],[-r*1.2,0]]),...a},g);
@@ -134,20 +134,20 @@ function draw(){
     const x1=a.x+dx/d*(a.r+2),y1=a.y+dy/d*(a.r+2),x2=b.x-dx/d*(b.r+4),y2=b.y-dy/d*(b.r+4);
     const on=nb?(st.sel.t==='n'?(e.s===st.sel.id||e.t===st.sel.id):st.sel.id===e.id):true;
     const op=(ms&&!(ms.has(e.s)||ms.has(e.t)))?.08:on?1:.07;
-    const col=e.kind==='find'?(e.dir==='down'?'#efb27a':e.dir==='up'?'#8fb2e6':'#cfc8b8'):'#d3cdbd';
+    const col=e.kind==='find'?(e.dir==='down'?'#f59e0b':e.dir==='up'?'#60a5fa':'#9ca3af'):'#b6bcc6';
     const g=el('g',{opacity:op},gE);
     el('line',{x1,y1,x2,y2,stroke:col,'stroke-width':st.sel&&on&&st.sel.t==='e'?2.5:1.1,'stroke-dasharray':e.kind==='bt'?'3 3':'','marker-end':'url(#ar)'},g);
     const h=el('line',{x1,y1,x2,y2,stroke:'transparent','stroke-width':8,style:'cursor:pointer'},g);
     h.addEventListener('click',ev=>{ev.stopPropagation();pick({t:'e',id:e.id})});
     if(st.names){const mx=(x1+x2)/2,my=(y1+y2)/2;let ang=Math.atan2(y2-y1,x2-x1)*180/Math.PI;if(ang>90)ang-=180;if(ang<-90)ang+=180;
-      const t=el('text',{x:mx,y:my-2,'font-size':7,fill:'#a59f90','text-anchor':'middle',transform:`rotate(${ang} ${mx} ${my})`},g);t.textContent=e.rel}
+      const t=el('text',{x:mx,y:my-2,'font-size':7,fill:'#9ca3af','text-anchor':'middle',transform:`rotate(${ang} ${mx} ${my})`},g);t.textContent=e.rel}
   });
   [...VN,...ISO].forEach(n=>{
     const T=TY[n.type],g=el('g',{transform:`translate(${n.x},${n.y})`,style:'cursor:pointer',opacity:dimN(n)?.14:1},gN);
-    if(ms&&ms.has(n.id))el('circle',{r:n.r+7,fill:'none',stroke:'#e9b86a','stroke-width':2.5},g);
-    if(st.sel&&st.sel.t==='n'&&st.sel.id===n.id)el('circle',{r:n.r+6,fill:'none',stroke:'#6b675c','stroke-width':1.5},g);
+    if(ms&&ms.has(n.id))el('circle',{r:n.r+7,fill:'none',stroke:'#f59e0b','stroke-width':2.5},g);
+    if(st.sel&&st.sel.t==='n'&&st.sel.id===n.id)el('circle',{r:n.r+6,fill:'none',stroke:'#111827','stroke-width':1.5},g);
     shape(g,T.shape,n.r,T.color);
-    const t=el('text',{y:n.r+11.5,'font-size':n.type==='extract'?12:9.5,'font-weight':n.type==='extract'?700:400,'text-anchor':'middle',fill:'#3b3a36'},g);t.textContent=n.label;
+    const t=el('text',{y:n.r+11.5,'font-size':n.type==='extract'?12:9.5,'font-weight':n.type==='extract'?700:400,'text-anchor':'middle',fill:'#111827'},g);t.textContent=n.label;
     g.addEventListener('pointerdown',ev=>startDrag(ev,n));
     g.addEventListener('click',ev=>{ev.stopPropagation();if(!moved)pick({t:'n',id:n.id})});
   });
@@ -176,7 +176,7 @@ function relRow(e,from,open){
 function renderSide(){
   const s=st.sel,side=$('#side');
   if(!s){side.innerHTML=`<div class="tags"><span class="tag">읽는 법</span></div><h2>점이나 선을 눌러 보세요</h2>
-   <p>점의 <b>모양과 색</b>은 종류입니다(위 체크박스). 선 위의 글자는 관계 이름이고 화살표는 방향입니다. <b>하늘색 선 = 증가·회복, 살구색 선 = 감소·억제</b>입니다.</p>
+   <p>점의 <b>모양과 색</b>은 종류입니다(위 체크박스). 선 위의 글자는 관계 이름이고 화살표는 방향입니다. <b>파랑 선 = 증가·회복, 주황 선 = 감소·억제</b>입니다.</p>
    <p>점을 누르면 그 점에서 나가고 들어오는 관계와 <b>원문 근거 문장·쪽</b>이 나옵니다. 마커가 여러 추출물에 함께 이어져 있으면 여러 논문이 같은 것을 측정한 것입니다.</p>
    <p>점은 끌어서 옮기고, 휠로 확대·축소합니다. 이름 찾기는 영문·약어·표기 변형도 찾습니다(예: <b>MAFbx</b> → atrogin-1).</p>
    <h3>논문</h3>${D.papers.map(p=>`<p><b>${p.label}</b> ${esc(p.title)}<br><span class="mini">${esc(p.journal)}</span></p>`).join('')}`;wire();return}

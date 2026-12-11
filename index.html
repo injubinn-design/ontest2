@@ -1,19 +1,19 @@
 <!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>근위축 식물 추출물 — 관계 그래프</title>
 <style>
-*{box-sizing:border-box}body{margin:0;height:100vh;display:flex;flex-direction:column;font-family:'Malgun Gothic','Apple SD Gothic Neo',system-ui,sans-serif;color:#3b3a36;background:#fdfbf7}
-header{display:flex;align-items:center;gap:14px;padding:12px 20px;border-bottom:1px solid #e8e1d2;flex-wrap:wrap}
-h1{margin:0;font-size:22px;letter-spacing:-.3px}.st{color:#6b675c;font-size:13px;flex:1;min-width:240px}
-nav{display:flex;gap:8px}nav button{border:1px solid #ddd5c3;background:#fffdf8;font:inherit;font-size:15px;padding:8px 20px;border-radius:8px;cursor:pointer;color:#3b3a36}
-nav button:hover{background:#f3ecdc}nav button.on{background:#111;color:#fff;border-color:#111}
-main{flex:1;min-height:0;position:relative}iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:none;background:#fdfbf7}iframe.on{display:block}
+*{box-sizing:border-box}body{margin:0;height:100vh;display:flex;flex-direction:column;font-family:'Malgun Gothic','Apple SD Gothic Neo',system-ui,sans-serif;color:#0f172a}
+header{display:flex;align-items:center;gap:14px;padding:12px 20px;border-bottom:1px solid #e5e7eb;flex-wrap:wrap}
+h1{margin:0;font-size:22px;letter-spacing:-.3px}.st{color:#4b5563;font-size:13px;flex:1;min-width:240px}
+nav{display:flex;gap:8px}nav button{border:1px solid #d1d5db;background:#f8fafc;font:inherit;font-size:15px;padding:8px 20px;border-radius:8px;cursor:pointer;color:#111827}
+nav button:hover{background:#eef2f7}nav button.on{background:#111827;color:#fff;border-color:#111827}
+main{flex:1;min-height:0;position:relative}iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:none;background:#fff}iframe.on{display:block}
 </style>
 <header><h1>근위축 식물 추출물 — 관계 그래프</h1>
-<span class="st">용어 64 · 관계 119 · 발견 89 · 논문 4 · 출처: 논문1 부추(2026) · 논문2 금목서(2025) · 논문3 파디나(2026) · 논문4 여주(2026)</span>
+<span class="st">용어 58 · 관계 104 · 발견 80 · 논문 3 · 출처: 논문1 부추(2026) · 논문2 금목서(2025) · 논문3 파디나(2026)</span>
 <nav id="tabs"><button data-t="graph">그래프</button><button data-t="thesaurus">시소러스</button><button data-t="erd">ERD</button><button data-t="list">목록</button></nav></header>
 <main>
-<iframe id="graph" data-src="graph.html?embed&v=9"></iframe><iframe id="thesaurus" data-src="thesaurus.html?v=9"></iframe>
-<iframe id="erd" data-src="erd.html?v=9"></iframe><iframe id="list" data-src="list.html?v=9"></iframe>
+<iframe id="graph" data-src="graph.html?embed&v=6"></iframe><iframe id="thesaurus" data-src="thesaurus.html?v=6"></iframe>
+<iframe id="erd" data-src="erd.html?v=6"></iframe><iframe id="list" data-src="list.html?v=6"></iframe>
 </main>
 <script>
 function show(t){document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));

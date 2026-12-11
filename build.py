@@ -5,12 +5,12 @@ import csv, json, re, sqlite3, datetime, pathlib, sys
 import pymupdf
 from data import *
 for _x in T:
-    _x['note'] = _x['note'].replace('P01','논문1').replace('P02','논문2').replace('P03','논문3').replace('P04','논문4')
+    _x['note'] = _x['note'].replace('P01','논문1').replace('P02','논문2').replace('P03','논문3')
 
 HERE = pathlib.Path(__file__).parent
 RAW = HERE.parent / "llm-wiki" / "raw"
 TODAY = "2026-12-11"
-PL = {"P01": "논문1", "P02": "논문2", "P03": "논문3", "P04": "논문4"}
+PL = {"P01": "논문1", "P02": "논문2", "P03": "논문3"}
 
 # ---------- 1. 원문 대조 ----------
 def norm_pages(pdf):
@@ -64,7 +64,7 @@ def wcsv(name, header, rows):
     with open(HERE / name, "w", encoding="utf-8-sig", newline="") as fh:
         w = csv.writer(fh); w.writerow(header); w.writerows(rows)
 
-DIR = {"up": "↑", "down": "↓", "ns": "＝", "mix": "↕"}
+DIR = {"up": "↑", "down": "↓", "ns": "＝"}
 wcsv("발견.csv", ["발견ID", "문헌", "조건ID", "추출물", "시험계", "마커ID", "마커", "방향", "수준", "쪽", "원문대조", "근거(원문)", "비고"],
      [(x["id"], PL[x["paper"]], x["cond"], next(e[1] for e in EXTRACTS if e[0] == x["ext"]),
        next(s[1] for s in SYSTEMS if s[0] == x["sys"]), x["term"], term[x["term"]]["ko"],
@@ -81,7 +81,7 @@ for tid, v, a in variant_rows:
     vmap.setdefault(tid, []).append((v, a))
 def lab(i): return f"{term[i]['ko']}({i})"
 wcsv("시소러스.csv", ["용어ID", "분류", "대표어(한)", "대표어(영)", "변형·동의어(원문 출현 문헌)", "상위어(BT)", "하위어(NT)", "관련어(RT)", "효과분류", "비고"],
-     [(x["id"], x["kind"], x["ko"], x["en"], " | ".join(f"{v}[{a.replace('P01','논문1').replace('P02','논문2').replace('P03','논문3').replace('P04','논문4')}]" for v, a in vmap.get(x["id"], [])),
+     [(x["id"], x["kind"], x["ko"], x["en"], " | ".join(f"{v}[{a.replace('P01','논문1').replace('P02','논문2').replace('P03','논문3')}]" for v, a in vmap.get(x["id"], [])),
        lab(x["bt"]) if x["bt"] else "", " | ".join(lab(c) for c in children.get(x["id"], [])),
        " | ".join(lab(c) for c in sorted(rtmap.get(x["id"], []))), CATS[x["cat"]][0] if x["cat"] else "", x["note"]) for x in T])
 
@@ -126,7 +126,7 @@ CREATE TABLE finding (
   paper_id TEXT NOT NULL REFERENCES paper(paper_id),
   condition_id TEXT NOT NULL REFERENCES condition(condition_id),
   term_id TEXT NOT NULL REFERENCES term(term_id),
-  direction TEXT NOT NULL CHECK (direction IN ('up','down','ns','mix')),
+  direction TEXT NOT NULL CHECK (direction IN ('up','down','ns')),
   level TEXT, page INTEGER NOT NULL, quote TEXT NOT NULL, verified INTEGER NOT NULL CHECK (verified IN (0,1)));
 CREATE INDEX ix_finding_term ON finding(term_id);
 CREATE INDEX ix_finding_cond ON finding(condition_id);
@@ -219,7 +219,7 @@ svg.append(f'<path d="M{tx+tw},{ty+40} h26 v60 h-26" fill="none" stroke="#475569
 svg.append(f'<text x="{tx+tw+30}" y="{ty+75}" font-size="10" fill="#64748b">broader_id (상위어)</text>')
 for n, cols in TABLES.items():
     x, y, w, h = box(n)
-    svg.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="6" fill="#fffdf8" stroke="#8a8579" stroke-width="1.4"/>')
+    svg.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="6" fill="#fff" stroke="#334155" stroke-width="1.4"/>')
     svg.append(f'<path d="M{x},{y+HH} V{y+6} a6,6 0 0 1 6,-6 H{x+w-6} a6,6 0 0 1 6,6 V{y+HH} Z" fill="{COLORS[n]}" stroke="#334155" stroke-width="1.4"/>')
     svg.append(f'<text x="{x+10}" y="{y+18}" font-size="13" font-weight="700" fill="#0f172a">{n}</text>')
     for i, c in enumerate(cols):
@@ -233,8 +233,8 @@ lx = ""
 for i, (nm, col) in enumerate(legend):
     lx += f'<rect x="{30+i*215}" y="880" width="14" height="14" rx="3" fill="{col}" stroke="#334155"/><text x="{50+i*215}" y="892" font-size="12" fill="#334155">{nm}</text>'
 erd = f"""<!doctype html><html lang="ko"><meta charset="utf-8"><title>ERD — 식물 추출물·근위축 온톨로지</title>
-<style>body{{margin:0;font-family:'Malgun Gothic',system-ui,sans-serif;color:#3b3a36;background:#fdfbf7}}
-header{{padding:18px 28px;border-bottom:1px solid #e8e1d2}}h1{{margin:0;font-size:22px}}p{{margin:6px 0 0;color:#475569;font-size:14px}}
+<style>body{{margin:0;font-family:'Malgun Gothic',system-ui,sans-serif;color:#0f172a;background:#fff}}
+header{{padding:18px 28px;border-bottom:1px solid #e5e7eb}}h1{{margin:0;font-size:22px}}p{{margin:6px 0 0;color:#475569;font-size:14px}}
 .w{{overflow:auto;padding:10px}}.note{{padding:0 28px 22px;color:#475569;font-size:13px;line-height:1.7}}code{{background:#f1f5f9;padding:1px 5px;border-radius:4px}}</style>
 <header><h1>ERD — 논문 3편(논문1·2·3)에서 뽑은 근위축 온톨로지</h1>
 <p>표 11개. <b>finding</b>(발견)이 중심이고, 모든 발견은 조건(<code>condition</code>)·용어(<code>term</code>)·논문(<code>paper</code>)에 연결됩니다. 생성 {TODAY}.</p></header>
@@ -249,12 +249,12 @@ header{{padding:18px 28px;border-bottom:1px solid #e8e1d2}}h1{{margin:0;font-siz
 # ---------- 5. graph.html (힘 기반 네트워크) ----------
 cat_of = lambda tid: term[tid]["cat"] or "cmp"
 sysname = {s_[0]: s_[1] for s_ in SYSTEMS}
-EXT_T = {"E1": "T71", "E2": "T73", "E3": "T75", "E4": "T79"}; SYS_T = {"S1": "T82", "S2": "T83", "S3": "T84", "S4": "T85"}
-CMP_T = {"CP1": "T74", "CP2": "T77", "CP3": "T86"}
-TYPES = [("plant", "원료", "square", "#8da9dc", 1), ("extract", "추출물", "star", "#7b8fd4", 1), ("compound", "성분", "diamond", "#86cfc4", 1),
-         ("system", "시험계", "circle", "#a6cdf0", 1), ("inducer", "유도제", "hex", "#f2a7a0", 1),
-         ("mk_syn", "합성·분화", "tri", "#9db8ee", 1), ("mk_deg", "분해", "tri", "#f4bb8a", 1), ("mk_aox", "항산화·염증", "tri", "#a3d9aa", 1),
-         ("mk_phe", "근육 표현형", "tri", "#cbb0ea", 1), ("group", "분류(넓은 말)", "circle", "#d3d0c8", 0), ("doc", "논문", "circle", "#b9b4a8", 0)]
+EXT_T = {"E1": "T71", "E2": "T73", "E3": "T75"}; SYS_T = {"S1": "T82", "S2": "T83", "S3": "T84", "S4": "T85"}
+CMP_T = {"CP1": "T74", "CP2": "T77"}
+TYPES = [("plant", "원료", "square", "#1d4ed8", 1), ("extract", "추출물", "star", "#1e3a8a", 1), ("compound", "성분", "diamond", "#0d9488", 1),
+         ("system", "시험계", "circle", "#60a5fa", 1), ("inducer", "유도제", "hex", "#ea580c", 1),
+         ("mk_syn", "합성·분화", "tri", "#3b82f6", 1), ("mk_deg", "분해", "tri", "#ea580c", 1), ("mk_aox", "항산화·염증", "tri", "#16a34a", 1),
+         ("mk_phe", "근육 표현형", "tri", "#9333ea", 1), ("group", "분류(넓은 말)", "circle", "#9ca3af", 0), ("doc", "논문", "circle", "#374151", 0)]
 def ntype(x):
     k = x["kind"]
     if k == "마커": return "mk_" + x["cat"]
@@ -268,7 +268,7 @@ for k, v in PAPERS.items():
 edges = []
 def edge(s_, t_, rel, kind, ev, dir_=""):
     edges.append(dict(id=f"L{len(edges)+1:03d}", s=s_, t=t_, rel=rel, kind=kind, dir=dir_, ev=ev))
-RELNAME = {"up": "↑ 증가·회복", "down": "↓ 감소·억제", "ns": "＝ 변화 없음", "mix": "↕ 혼재(농도별 상이)"}
+RELNAME = {"up": "↑ 증가·회복", "down": "↓ 감소·억제", "ns": "＝ 변화 없음"}
 groups = {}
 for x in F:
     groups.setdefault((EXT_T[x["ext"]], x["term"], x["dir"]), []).append(x)
@@ -276,9 +276,8 @@ for (e_, m_, d_), xs in groups.items():
     edge(e_, m_, RELNAME[d_], "find", [dict(paper=x["paper"], pl=PL[x["paper"]], model=sysname[x["sys"]], level=x["level"], quote=x["quote"], page=x["page"], ok=x["verified"], fid=x["id"]) for x in xs], d_)
 for ec_ in EXTRACT_COMPOUND:
     qq = ec_[6]; assert strip(qq) in pages_s[ec_[4]][ec_[5] - 1], ("성분 인용 불일치", qq)
-    lbl = f"함유 {ec_[2]:g} {ec_[3].split(' ')[0]}" if ec_[2] is not None else "함유(잠정 동정)"
-    lvl = f"{ec_[2]:g} {ec_[3]}" if ec_[2] is not None else ec_[3]
-    edge(EXT_T[ec_[0]], CMP_T[ec_[1]], lbl, "find", [dict(paper=ec_[4], pl=PL[ec_[4]], model="", level=lvl, quote=qq, page=ec_[5], ok=1, fid="")], "info")
+    edge(EXT_T[ec_[0]], CMP_T[ec_[1]], f"함유 {ec_[2]:g} {ec_[3].split(' ')[0]}", "find",
+         [dict(paper=ec_[4], pl=PL[ec_[4]], model="", level=f"{ec_[2]:g} {ec_[3]}", quote=qq, page=ec_[5], ok=1, fid="")], "info")
 for x in T:
     if not x["bt"]: continue
     if x["kind"] == "추출물": edge(x["id"], x["bt"], "원료는", "struct", [dict(text="추출 원료")])
@@ -328,10 +327,10 @@ roots = [x["id"] for x in T if not x["bt"]]
 order = {"질환": 0, "분류": 1, "경로": 1, "원료": 2, "유도제": 3, "시험계": 4, "개념": 5}
 roots.sort(key=lambda i: (order.get(term[i]["kind"], 9), i))
 th = f"""<!doctype html><html lang="ko"><meta charset="utf-8"><title>시소러스 — 식물 추출물·근위축</title>
-<style>body{{margin:0;font-family:'Malgun Gothic',system-ui,sans-serif;color:#3b3a36;background:#fdfbf7}}header{{padding:18px 28px;border-bottom:1px solid #e8e1d2}}
+<style>body{{margin:0;font-family:'Malgun Gothic',system-ui,sans-serif;color:#0f172a}}header{{padding:18px 28px;border-bottom:1px solid #e5e7eb}}
 h1{{margin:0;font-size:22px}}p{{margin:6px 0 0;color:#475569;font-size:14px}}main{{padding:14px 28px 40px;max-width:980px}}
-.t{{padding:6px 0 4px;border-bottom:1px solid #efe9db}}.en{{color:#64748b;font-size:13px}}.k{{font-size:11px;border:1px solid #cbd5e1;border-radius:999px;padding:0 7px;color:#475569;margin-left:4px}}
-.c{{font-size:11px;color:#4a4740;border-radius:999px;padding:1px 8px;margin-left:4px}}.id{{font-size:11px;color:#94a3b8;margin-left:6px}}
+.t{{padding:6px 0 4px;border-bottom:1px solid #f1f5f9}}.en{{color:#64748b;font-size:13px}}.k{{font-size:11px;border:1px solid #cbd5e1;border-radius:999px;padding:0 7px;color:#475569;margin-left:4px}}
+.c{{font-size:11px;color:#fff;border-radius:999px;padding:1px 8px;margin-left:4px}}.id{{font-size:11px;color:#94a3b8;margin-left:6px}}
 .d{{font-size:13px;color:#334155;margin-top:2px}}.n{{color:#64748b}}sup{{color:#2563eb;font-size:10px;margin-left:1px}}</style>
 <header><h1>시소러스 — 같은 것을 부르는 여러 이름을 하나로</h1>
 <p>용어 {len(T)}개 · 표기 변형 {len(variant_rows)}개. 들여쓰기는 상위어→하위어(BT/NT). 표기 뒤 작은 숫자는 그 표기가 원문에 나온 논문(1=논문1 부추, 2=논문2 금목서, 3=논문3 파디나)입니다. 생성 {TODAY}.</p></header>
@@ -349,16 +348,16 @@ rows = "".join(
     f'<td><b>{_h.escape(term[x["term"]]["ko"])}</b></td><td class="d">{DIR[x["dir"]]}</td><td>{_h.escape(x["level"])}</td><td>p.{x["page"]}</td>'
     f'<td class="q">{_h.escape(x["quote"])}</td></tr>' for x in F)
 lh = f"""<!doctype html><html lang="ko"><meta charset="utf-8"><title>목록</title>
-<style>body{{margin:0;font-family:'Malgun Gothic',system-ui,sans-serif;color:#3b3a36;background:#fdfbf7}}.top{{position:sticky;top:0;background:#fdfbf7;padding:12px 22px;border-bottom:1px solid #e8e1d2;display:flex;gap:10px;align-items:center;flex-wrap:wrap}}
+<style>body{{margin:0;font-family:'Malgun Gothic',system-ui,sans-serif;color:#0f172a}}.top{{position:sticky;top:0;background:#fff;padding:12px 22px;border-bottom:1px solid #e5e7eb;display:flex;gap:10px;align-items:center;flex-wrap:wrap}}
 input{{padding:7px 12px;border:1px solid #d1d5db;border-radius:8px;font:inherit;width:260px}}button{{border:1.5px solid #374151;background:#fff;border-radius:999px;padding:4px 13px;font:inherit;cursor:pointer}}button.off{{opacity:.35}}
-table{{border-collapse:collapse;width:100%;font-size:13.5px}}th{{text-align:left;background:#f4efe3;padding:8px 10px;border-bottom:1px solid #e5e7eb;position:sticky;top:57px}}
-td{{padding:7px 10px;border-bottom:1px solid #efe9db;vertical-align:top}}td.d{{font-size:18px;text-align:center}}td.q{{color:#475569;max-width:520px}}tr:hover{{background:#f6f1e5}}</style>
+table{{border-collapse:collapse;width:100%;font-size:13.5px}}th{{text-align:left;background:#f8fafc;padding:8px 10px;border-bottom:1px solid #e5e7eb;position:sticky;top:57px}}
+td{{padding:7px 10px;border-bottom:1px solid #f1f5f9;vertical-align:top}}td.d{{font-size:18px;text-align:center}}td.q{{color:#475569;max-width:520px}}tr:hover{{background:#f8fafc}}</style>
 <div class="top"><input id="q" placeholder="마커·추출물·문장 검색"><span id="bp"></span><span id="n" style="color:#64748b;font-size:14px"></span></div>
 <table><thead><tr><th>ID</th><th>논문</th><th>추출물</th><th>시험계</th><th>마커</th><th>방향</th><th>수준</th><th>쪽</th><th>근거(원문)</th></tr></thead><tbody>{rows}</tbody></table>
 <script>
-const on=new Set(['P01','P02','P03','P04']),tr=[...document.querySelectorAll('tbody tr')],q=document.getElementById('q');
+const on=new Set(['P01','P02','P03']),tr=[...document.querySelectorAll('tbody tr')],q=document.getElementById('q');
 function run(){{const s=q.value.trim().toLowerCase();let n=0;tr.forEach(r=>{{const ok=on.has(r.dataset.p)&&(!s||r.textContent.toLowerCase().includes(s));r.style.display=ok?'':'none';n+=ok}});document.getElementById('n').textContent=n+'건'}}
-[['P01','논문1'],['P02','논문2'],['P03','논문3'],['P04','논문4']].forEach(([p,l])=>{{const b=document.createElement('button');b.textContent=l;b.onclick=()=>{{on.has(p)?on.delete(p):on.add(p);b.classList.toggle('off');run()}};document.getElementById('bp').appendChild(b)}});
+[['P01','논문1'],['P02','논문2'],['P03','논문3']].forEach(([p,l])=>{{const b=document.createElement('button');b.textContent=l;b.onclick=()=>{{on.has(p)?on.delete(p):on.add(p);b.classList.toggle('off');run()}};document.getElementById('bp').appendChild(b)}});
 q.oninput=run;run();</script></html>"""
 (HERE / "list.html").write_text(lh, encoding="utf-8")
 print("list.html", len(F), "rows")

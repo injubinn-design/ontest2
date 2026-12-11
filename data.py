@@ -13,16 +13,12 @@ PAPERS = {
     "P03": dict(title="Pro-myogenic and anti-atrophic effects of Padina arborescens extract through Akt/mTOR signaling in dexamethasone-induced C2C12 cells and zebrafish model",
                 journal="In Vitro Cell. Dev. Biol.–Animal 62 (2026) 801–814", year=2026, doi="10.1007/s11626-026-01181-z",
                 pdf="*Padina arborescens*", short="파디나 PAE", extract="E3"),
-    "P04": dict(title="Protective Effects of Momordica charantia Extract on Dexamethasone-Induced Sarcopenic Changes in C2C12 Cells: Integrated Network Pharmacology and Experimental Validation",
-                journal="Pharmaceuticals 19 (2026) 893", year=2026, doi="10.3390/ph19060893", pdf="pharmaceuticals-19-00893-v2.pdf",
-                short="여주 MCE", extract="E4"),
 }
 
 PLANTS = [
     ("PL1", "Allium tuberosum", "부추", "garlic chives", "P01"),
     ("PL2", "Osmanthus fragrans Lour.", "금목서(fragrant olive)", "Oleaceae", "P02"),
     ("PL3", "Padina arborescens", "파디나(갈조류)", "brown alga", "P03"),
-    ("PL4", "Momordica charantia", "여주(bitter melon)", "Cucurbitaceae", "P04"),
 ]
 
 # extract_id, 약칭, 이름, plant, 용매, 온도℃, 시간h, 수율%, 후처리, paper
@@ -30,13 +26,11 @@ EXTRACTS = [
     ("E1", "ATE", "부추 추출물 (Allium tuberosum extract)", "PL1", "50% 에탄올 1:20", 100, 3, None, "동결건조", "P01", 2),
     ("E2", "OFWE", "금목서 꽃 물추출물 (Osmanthus fragrans water extract)", "PL2", "증류수", 95, 3, 35.5, "여과·감압농축", "P02", 2),
     ("E3", "PAE", "파디나 에탄올 추출물 (Padina arborescens ethanolic extract)", "PL3", "70% 에탄올 1:10, 상온", None, 24, 15.08, "여과·원심·농축·동결건조", "P03", 3),
-    ("E4", "MCE", "여주 추출물 (Momordica charantia extract)", "PL4", "50% 에탄올 1:1(w/v), 초음파 3회", 60, 1.5, None, "원심·동결건조", "P04", 18),
 ]
 
-COMPOUNDS = [("CP1", "acteoside"), ("CP2", "총페놀(TPC)"), ("CP3", "quercetin")]
+COMPOUNDS = [("CP1", "acteoside"), ("CP2", "총페놀(TPC)")]
 EXTRACT_COMPOUND = [("E2", "CP1", 5.35, "% (w/w, HPLC 270 nm)", "P02", 3, "acteoside to be the major component"),
-                    ("E3", "CP2", 36, "mg GAE/g (Folin-Ciocalteu)", "P03", 3, "The TPC of PAE was 36 ± 0.15 mg GAE/g extract"),
-                    ("E4", "CP3", None, "UPLC-Q-TOF-HRMS 잠정 동정(정량 아님)", "P04", 5, "revealing 10 putative compounds, including several cucurbitane-type triterpenoids and quercetin")]
+                    ("E3", "CP2", 36, "mg GAE/g (Folin-Ciocalteu)", "P03", 3, "The TPC of PAE was 36 ± 0.15 mg GAE/g extract")]
 
 # system_id, 이름, 종류, 계통, 비고
 SYSTEMS = [
@@ -54,16 +48,15 @@ CONDITIONS = [
     ("C4", "P02", "E2", "S3", "DEX 10 mg/kg/일 복강 10일", "OFWE 100·200 mg/kg/일 경구", "OFWE 17일(DEX 1주 전부터), 군당 10마리"),
     ("C5", "P03", "E3", "S1", "DEXA 100 μM 6일", "PAE 50–200 μg/mL 6일", "분화 6–7일 근관, 독성은 50–400 μg/mL 확인"),
     ("C6", "P03", "E3", "S4", "DEXA 100 μM 2일", "PAE 50–200 μg/mL 2일 선처리", "5 dpf 유생, 군당 10마리"),
-    ("C7", "P04", "E4", "S1", "DEX 10 μM 7일", "MCE 50·100 μg/mL 7일(형태 12–100)", "분화 7일 근관, 독성은 1.6–400 μg/mL 확인"),
 ]
 
 # 효과 분류 (그래프 색상)
 CATS = {
-    "syn": ("단백질 합성·근분화", "#9db8ee"),
-    "deg": ("단백질 분해", "#f4bb8a"),
-    "aox": ("항산화·항염증", "#a3d9aa"),
-    "phe": ("근육 형태·기능", "#cbb0ea"),
-    "cmp": ("성분", "#86cfc4"),
+    "syn": ("단백질 합성·근분화", "#2563eb"),
+    "deg": ("단백질 분해", "#ea580c"),
+    "aox": ("항산화·항염증", "#16a34a"),
+    "phe": ("근육 형태·기능", "#9333ea"),
+    "cmp": ("성분", "#6b7280"),
 }
 
 # 시소러스: id, 분류(kind), 대표어(ko), 영문, 변형 목록, 상위어 id, 효과분류, 비고
@@ -111,12 +104,9 @@ t("T63", "마커", "악력", "grip strength", ["grip strength"], "T09", "phe", "
 t("T64", "마커", "운동 지구력", "exercise capacity / endurance", ["running distance", "exercise endurance", "running capacity"], "T09", "phe", "P02 트레드밀")
 t("T65", "마커", "체중", "body weight", ["body weight"], "T09", "phe", "")
 t("T66", "마커", "운동성(이동 거리·활동 시간)", "locomotor activity", ["locomotor activity", "swimming distance", "active time"], "T09", "phe", "논문3 제브라피시 행동 지표")
-t("T67", "마커", "근관 직경·길이", "myotube diameter and length", ["myotube diameter", "myotube formation", "morphological index", "myotube length"], "T09", "phe", "논문3 면역형광")
+t("T67", "마커", "근관 직경·길이", "myotube diameter and length", ["myotube diameter", "myotube formation"], "T09", "phe", "논문3 면역형광")
 t("T68", "마커", "안전성 지표(생존율·체장·심박)", "survival, body length, heart rate", ["survival rate", "body length", "heart rate"], "T09", "phe", "논문3 제브라피시")
 t("T69", "마커", "세포 생존율", "cell viability", ["cell viability"], "T09", "phe", "논문3 CCK-8")
-t("T91", "마커", "MMP-2", "matrix metalloproteinase-2", ["MMP-2", "MMP2"], "T04", "deg", "논문4만 측정. 세포외기질 리모델링")
-t("T92", "마커", "MMP-9", "matrix metalloproteinase-9", ["MMP-9", "MMP9"], "T04", "deg", "논문4만 측정. 세포외기질 리모델링")
-t("T93", "마커", "p38 MAPK", "p38 mitogen-activated protein kinase", ["p38 MAPK", "p-p38", "p38"], "T03", "syn", "논문4만 측정(p-p38). 인과는 미증명")
 t("T70", "원료", "부추", "Allium tuberosum", ["Allium tuberosum", "garlic chives", "AT"], None, None, "")
 t("T71", "추출물", "부추 추출물(ATE)", "Allium tuberosum extract", ["ATE", "Allium tuberosum extract"], "T70", None, "50% 에탄올 추출")
 t("T72", "원료", "금목서", "Osmanthus fragrans", ["Osmanthus fragrans", "fragrant olive", "O. fragrans"], None, None, "")
@@ -126,9 +116,6 @@ t("T75", "추출물", "파디나 에탄올 추출물(PAE)", "Padina arborescens 
 t("T76", "원료", "파디나 아르보레센스", "Padina arborescens", ["Padina arborescens", "P. arborescens"], None, None, "갈조류")
 t("T77", "성분", "총페놀(TPC)", "total phenolic content", ["total phenolic content", "TPC"], "T75", "cmp", "Folin-Ciocalteu, mg GAE/g")
 t("T85", "시험계", "제브라피시 유생", "zebrafish larvae", ["zebrafish", "Danio rerio"], None, None, "논문3, 5 dpf")
-t("T78", "원료", "여주", "Momordica charantia", ["Momordica charantia", "bitter melon", "M. charantia"], None, None, "박과")
-t("T79", "추출물", "여주 추출물(MCE)", "Momordica charantia extract", ["MCE", "Momordica charantia extract"], "T78", None, "50% 에탄올 초음파 추출")
-t("T86", "성분", "quercetin", "quercetin", ["quercetin"], "T79", "cmp", "MCE에서 잠정 동정, 함량 미정량")
 t("T80", "유도제", "덱사메타손(DEX)", "dexamethasone", ["DEX", "DEXA", "dexamethasone"], None, None, "합성 글루코코르티코이드. 근위축 유도")
 t("T81", "분류", "글루코코르티코이드", "glucocorticoids (GCs)", ["GCs", "glucocorticoids", "glucocorticoid"], None, None, "T80 의 상위어")
 T[-2]["bt"] = "T81"  # DEX → GCs
@@ -227,13 +214,3 @@ f("P03", "C5", "T22", "down", "단백질(웨스턴)", q, 5)
 f("P03", "C5", "T69", "ns", "CCK-8", "did not significantly reduce cell viability compared with the untreated control", 4)
 f("P03", "C6", "T66", "up", "행동(영상 분석)", "the active time and total swimming distance were markedly increased in the PAE-treatment groups compared with the DEXA group", 5)
 f("P03", "C6", "T68", "ns", "생존율·체장·심박", "PAE did not cause cardiotoxicity or developmental abnormalities in zebrafish", 5)
-
-# ---- P04 (MCE) — PDF 쪽 기준 ----
-f("P04", "C7", "T67", "up", "H&E 형태 지수(근관 길이)", "MCE treatment increased the index value in a concentration-dependent manner", 6)
-f("P04", "C7", "T69", "ns", "세포 생존율", "does not induce significant inhibition of cell viability under the experimental conditions", 6)
-f("P04", "C7", "T92", "down", "단백질(웨스턴)", "whereas MCE treatment reduced its expression by 13.4%", 7)
-f("P04", "C7", "T91", "down", "단백질(웨스턴)", "whereas MCE treatment reduced its expression by 21.1%", 7)
-f("P04", "C7", "T31", "up", "단백질(웨스턴), 100 μg/mL에서만", "increased MyoD expression by 1.6% relative to the N.T. group", 7)
-f("P04", "C7", "T32", "up", "단백질(웨스턴), 100 μg/mL에서만 대조 초과", "MCE treatment increased myogenin expression", 7)
-f("P04", "C7", "T93", "up", "단백질(웨스턴), 부분 회복", "MCE treatment partially restored this decrease", 7)
-f("P04", "C7", "T22", "mix", "단백질(웨스턴), 50 μg/mL 증가·100 μg/mL 감소", "MAFbX expression decreased by 8.6% in the MCE 100", 7)
