@@ -83,7 +83,7 @@ function rnd(seed){return()=>{seed=(seed+0x6D2B79F5)|0;let t=Math.imul(seed^seed
 const R=rnd(7);
 N.forEach(n=>{const a=R()*6.283,r=120+R()*240;n.x=Math.cos(a)*r;n.y=Math.sin(a)*r;n.vx=n.vy=0;
   n.r=n.type==='extract'?16:n.type==='plant'||n.type==='system'||n.type==='inducer'?10:9});
-[['T71',-380,60],['T73',0,-330],['T75',380,60]].forEach(([id,x,y])=>{if(NID[id]){NID[id].x=x;NID[id].y=y}});
+[['T71',-380,60],['T73',0,-330],['T75',380,60],['T79',0,330]].forEach(([id,x,y])=>{if(NID[id]){NID[id].x=x;NID[id].y=y}});
 function simulate(iters){
   const ids=new Set(VN.map(n=>n.id)),es=VE.filter(e=>ids.has(e.s)&&ids.has(e.t));
   for(let k=0;k<iters;k++){

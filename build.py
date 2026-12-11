@@ -5,12 +5,12 @@ import csv, json, re, sqlite3, datetime, pathlib, sys
 import pymupdf
 from data import *
 for _x in T:
-    _x['note'] = _x['note'].replace('P01','논문1').replace('P02','논문2').replace('P03','논문3')
+    _x['note'] = _x['note'].replace('P01','논문1').replace('P02','논문2').replace('P03','논문3').replace('P04','논문4')
 
 HERE = pathlib.Path(__file__).parent
 RAW = HERE.parent / "llm-wiki" / "raw"
 TODAY = "2026-12-11"
-PL = {"P01": "논문1", "P02": "논문2", "P03": "논문3"}
+PL = {"P01": "논문1", "P02": "논문2", "P03": "논문3", "P04": "논문4"}
 
 # ---------- 1. 원문 대조 ----------
 def norm_pages(pdf):
@@ -64,7 +64,7 @@ def wcsv(name, header, rows):
     with open(HERE / name, "w", encoding="utf-8-sig", newline="") as fh:
         w = csv.writer(fh); w.writerow(header); w.writerows(rows)
 
-DIR = {"up": "↑", "down": "↓", "ns": "＝"}
+DIR = {"up": "↑", "down": "↓", "ns": "＝", "mix": "↕"}
 wcsv("발견.csv", ["발견ID", "문헌", "조건ID", "추출물", "시험계", "마커ID", "마커", "방향", "수준", "쪽", "원문대조", "근거(원문)", "비고"],
      [(x["id"], PL[x["paper"]], x["cond"], next(e[1] for e in EXTRACTS if e[0] == x["ext"]),
        next(s[1] for s in SYSTEMS if s[0] == x["sys"]), x["term"], term[x["term"]]["ko"],
@@ -81,7 +81,7 @@ for tid, v, a in variant_rows:
     vmap.setdefault(tid, []).append((v, a))
 def lab(i): return f"{term[i]['ko']}({i})"
 wcsv("시소러스.csv", ["용어ID", "분류", "대표어(한)", "대표어(영)", "변형·동의어(원문 출현 문헌)", "상위어(BT)", "하위어(NT)", "관련어(RT)", "효과분류", "비고"],
-     [(x["id"], x["kind"], x["ko"], x["en"], " | ".join(f"{v}[{a.replace('P01','논문1').replace('P02','논문2').replace('P03','논문3')}]" for v, a in vmap.get(x["id"], [])),
+     [(x["id"], x["kind"], x["ko"], x["en"], " | ".join(f"{v}[{a.replace('P01','논문1').replace('P02','논문2').replace('P03','논문3').replace('P04','논문4')}]" for v, a in vmap.get(x["id"], [])),
        lab(x["bt"]) if x["bt"] else "", " | ".join(lab(c) for c in children.get(x["id"], [])),
        " | ".join(lab(c) for c in sorted(rtmap.get(x["id"], []))), CATS[x["cat"]][0] if x["cat"] else "", x["note"]) for x in T])
 
@@ -126,7 +126,7 @@ CREATE TABLE finding (
   paper_id TEXT NOT NULL REFERENCES paper(paper_id),
   condition_id TEXT NOT NULL REFERENCES condition(condition_id),
   term_id TEXT NOT NULL REFERENCES term(term_id),
-  direction TEXT NOT NULL CHECK (direction IN ('up','down','ns')),
+  direction TEXT NOT NULL CHECK (direction IN ('up','down','ns','mix')),
   level TEXT, page INTEGER NOT NULL, quote TEXT NOT NULL, verified INTEGER NOT NULL CHECK (verified IN (0,1)));
 CREATE INDEX ix_finding_term ON finding(term_id);
 CREATE INDEX ix_finding_cond ON finding(condition_id);
@@ -249,8 +249,8 @@ header{{padding:18px 28px;border-bottom:1px solid #e5e7eb}}h1{{margin:0;font-siz
 # ---------- 5. graph.html (힘 기반 네트워크) ----------
 cat_of = lambda tid: term[tid]["cat"] or "cmp"
 sysname = {s_[0]: s_[1] for s_ in SYSTEMS}
-EXT_T = {"E1": "T71", "E2": "T73", "E3": "T75"}; SYS_T = {"S1": "T82", "S2": "T83", "S3": "T84", "S4": "T85"}
-CMP_T = {"CP1": "T74", "CP2": "T77"}
+EXT_T = {"E1": "T71", "E2": "T73", "E3": "T75", "E4": "T79"}; SYS_T = {"S1": "T82", "S2": "T83", "S3": "T84", "S4": "T85"}
+CMP_T = {"CP1": "T74", "CP2": "T77", "CP3": "T86"}
 TYPES = [("plant", "원료", "square", "#1d4ed8", 1), ("extract", "추출물", "star", "#1e3a8a", 1), ("compound", "성분", "diamond", "#0d9488", 1),
          ("system", "시험계", "circle", "#60a5fa", 1), ("inducer", "유도제", "hex", "#ea580c", 1),
          ("mk_syn", "합성·분화", "tri", "#3b82f6", 1), ("mk_deg", "분해", "tri", "#ea580c", 1), ("mk_aox", "항산화·염증", "tri", "#16a34a", 1),
@@ -268,7 +268,7 @@ for k, v in PAPERS.items():
 edges = []
 def edge(s_, t_, rel, kind, ev, dir_=""):
     edges.append(dict(id=f"L{len(edges)+1:03d}", s=s_, t=t_, rel=rel, kind=kind, dir=dir_, ev=ev))
-RELNAME = {"up": "↑ 증가·회복", "down": "↓ 감소·억제", "ns": "＝ 변화 없음"}
+RELNAME = {"up": "↑ 증가·회복", "down": "↓ 감소·억제", "ns": "＝ 변화 없음", "mix": "↕ 혼재(농도별 상이)"}
 groups = {}
 for x in F:
     groups.setdefault((EXT_T[x["ext"]], x["term"], x["dir"]), []).append(x)
@@ -276,8 +276,9 @@ for (e_, m_, d_), xs in groups.items():
     edge(e_, m_, RELNAME[d_], "find", [dict(paper=x["paper"], pl=PL[x["paper"]], model=sysname[x["sys"]], level=x["level"], quote=x["quote"], page=x["page"], ok=x["verified"], fid=x["id"]) for x in xs], d_)
 for ec_ in EXTRACT_COMPOUND:
     qq = ec_[6]; assert strip(qq) in pages_s[ec_[4]][ec_[5] - 1], ("성분 인용 불일치", qq)
-    edge(EXT_T[ec_[0]], CMP_T[ec_[1]], f"함유 {ec_[2]:g} {ec_[3].split(' ')[0]}", "find",
-         [dict(paper=ec_[4], pl=PL[ec_[4]], model="", level=f"{ec_[2]:g} {ec_[3]}", quote=qq, page=ec_[5], ok=1, fid="")], "info")
+    lbl = f"함유 {ec_[2]:g} {ec_[3].split(' ')[0]}" if ec_[2] is not None else "함유(잠정 동정)"
+    lvl = f"{ec_[2]:g} {ec_[3]}" if ec_[2] is not None else ec_[3]
+    edge(EXT_T[ec_[0]], CMP_T[ec_[1]], lbl, "find", [dict(paper=ec_[4], pl=PL[ec_[4]], model="", level=lvl, quote=qq, page=ec_[5], ok=1, fid="")], "info")
 for x in T:
     if not x["bt"]: continue
     if x["kind"] == "추출물": edge(x["id"], x["bt"], "원료는", "struct", [dict(text="추출 원료")])
@@ -355,9 +356,9 @@ td{{padding:7px 10px;border-bottom:1px solid #f1f5f9;vertical-align:top}}td.d{{f
 <div class="top"><input id="q" placeholder="마커·추출물·문장 검색"><span id="bp"></span><span id="n" style="color:#64748b;font-size:14px"></span></div>
 <table><thead><tr><th>ID</th><th>논문</th><th>추출물</th><th>시험계</th><th>마커</th><th>방향</th><th>수준</th><th>쪽</th><th>근거(원문)</th></tr></thead><tbody>{rows}</tbody></table>
 <script>
-const on=new Set(['P01','P02','P03']),tr=[...document.querySelectorAll('tbody tr')],q=document.getElementById('q');
+const on=new Set(['P01','P02','P03','P04']),tr=[...document.querySelectorAll('tbody tr')],q=document.getElementById('q');
 function run(){{const s=q.value.trim().toLowerCase();let n=0;tr.forEach(r=>{{const ok=on.has(r.dataset.p)&&(!s||r.textContent.toLowerCase().includes(s));r.style.display=ok?'':'none';n+=ok}});document.getElementById('n').textContent=n+'건'}}
-[['P01','논문1'],['P02','논문2'],['P03','논문3']].forEach(([p,l])=>{{const b=document.createElement('button');b.textContent=l;b.onclick=()=>{{on.has(p)?on.delete(p):on.add(p);b.classList.toggle('off');run()}};document.getElementById('bp').appendChild(b)}});
+[['P01','논문1'],['P02','논문2'],['P03','논문3'],['P04','논문4']].forEach(([p,l])=>{{const b=document.createElement('button');b.textContent=l;b.onclick=()=>{{on.has(p)?on.delete(p):on.add(p);b.classList.toggle('off');run()}};document.getElementById('bp').appendChild(b)}});
 q.oninput=run;run();</script></html>"""
 (HERE / "list.html").write_text(lh, encoding="utf-8")
 print("list.html", len(F), "rows")
