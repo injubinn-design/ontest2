@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>식물 추출물·세포/동물 모델·마커 (P01–P02)</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Malgun Gothic','Apple SD Gothic Neo',system-ui,sans-serif;color:#111827;background:#fff;height:100vh;display:flex;flex-direction:column}
+header{padding:14px 26px 10px}
+h1{margin:0;font-size:26px;letter-spacing:-.3px}
+.sub{margin:6px 0 0;color:#4b5563;font-size:15px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:10px 26px;border-top:1px solid #e5e7eb}
+.lbl{color:#6b7280;font-size:14px}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1.5px solid #374151;border-radius:999px;padding:6px 15px;background:#fff;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit;color:#111827}
+.chip small{font-weight:400;color:#6b7280;font-size:13px}
+.chip.off{opacity:.35}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block}
+.btn{border:1px solid #d1d5db;background:#fff;border-radius:8px;padding:8px 16px;font-size:16px;cursor:pointer;font-family:inherit}
+.btn:hover{background:#f3f4f6}
+label.ck{display:flex;align-items:center;gap:7px;font-size:16px;cursor:pointer}
+main{flex:1;display:flex;min-height:0;border-top:1px solid #e5e7eb}
+#stage{flex:1;position:relative;min-width:0;background:#fff}
+svg#g{width:100%;height:100%;cursor:grab;display:block}
+svg#g.drag{cursor:grabbing}
+aside{width:400px;border-left:1px solid #e5e7eb;padding:22px 26px;overflow:auto;font-size:15px;line-height:1.7}
+aside h4{margin:0 0 6px;font-size:13px;letter-spacing:1.5px;color:#6b7280;font-weight:400}
+aside h2{margin:6px 0 12px;font-size:22px}
+aside p{margin:0 0 12px;color:#374151}
+.tag{display:inline-block;padding:1px 9px;border-radius:999px;font-size:12px;color:#fff;margin-right:6px}
+.ok{background:#16a34a}.warn{background:#d97706}
+table.kv{border-collapse:collapse;width:100%;font-size:14px}
+table.kv td{padding:4px 6px 4px 0;vertical-align:top;border-bottom:1px solid #f3f4f6}
+table.kv td:first-child{color:#6b7280;white-space:nowrap;width:76px}
+blockquote{margin:10px 0;padding:8px 12px;border-left:3px solid #cbd5e1;background:#f8fafc;font-size:13.5px;color:#334155}
+.mini{font-size:13px;color:#6b7280}
+.row{cursor:pointer;padding:5px 8px;border-radius:6px;border:1px solid #eef2f7;margin:4px 0;font-size:13.5px}
+.row:hover{background:#f1f5f9}
+.dash{display:inline-block;width:22px;border-top:2px dashed #6b7280;vertical-align:middle;margin:0 4px}
+text{font-family:inherit;user-select:none}
+</style></head><body>
+<header>
+  <h1>식물 추출물, 세포·동물 모델과 마커 (P01–P02)</h1>
+  <p class="sub">작은 점 하나는 <b>발견.csv</b>의 발견 1건입니다. 점이나 선을 누르면 근거가 보입니다. 생성 <span id="date"></span>.</p>
+</header>
+<div class="bar" id="bar1"><span class="lbl">논문</span><span id="papers"></span><span class="lbl" style="margin-left:14px">효과 유형</span><span id="cats"></span></div>
+<div class="bar" style="border-top:0;padding-top:0">
+  <label class="ck"><input type="checkbox" id="names" checked> 선 이름 모두 보기</label>
+  <button class="btn" id="fit">맞춤</button><button class="btn" id="reset">초기화</button>
+  <span class="mini">휠 = 확대/축소 · 끌기 = 이동</span>
+</div>
+<main>
+  <div id="stage"><svg id="g"><g id="vp"></g></svg></div>
+  <aside id="side"></aside>
+</main>
+<script>
+const D = /*__DATA__*/null;
+const SYM = {up:'↑',down:'↓',ns:'＝',info:'•'};
+const DIRTXT = {up:'증가/회복',down:'감소/억제',ns:'유의한 변화 없음',info:'정보'};
+const NS='http://www.w3.org/2000/svg';
+const $=s=>document.querySelector(s);
+const el=(t,a={},p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+$('#date').textContent=D.date;
+const byId=(arr)=>Object.fromEntries(arr.map(x=>[x.id,x]));
+const EX=byId(D.extracts), MD=byId(D.models), MK=byId(D.markers), PP=byId(D.papers);
+const catOrder=Object.keys(D.cats);
+
+/* ---------- 상태 ---------- */
+const state={papers:new Set(D.papers.map(p=>p.id)), cats:new Set(catOrder), sel:null, names:true};
+
+/* ---------- 레이아웃 ---------- */
+const X={ext:0,fin:560,mk:1120,md:1640}, GAP=15;
+const fs=[...D.findings].sort((a,b)=>a.paper.localeCompare(b.paper)||(a.model||'').localeCompare(b.model||'')||catOrder.indexOf(a.cat)-catOrder.indexOf(b.cat)||MK[a.marker].label.localeCompare(MK[b.marker].label,'ko'));
+fs.forEach((f,i)=>f.y=60+i*GAP);
+const H=60+fs.length*GAP+40;
+const mean=a=>a.reduce((s,v)=>s+v,0)/a.length;
+D.extracts.forEach(e=>{const l=fs.filter(f=>f.extract===e.id);e.y=mean(l.map(f=>f.y))});
+const mkList=D.markers.filter(m=>fs.some(f=>f.marker===m.id)).sort((a,b)=>catOrder.indexOf(a.cat)-catOrder.indexOf(b.cat)||a.label.localeCompare(b.label,'ko'));
+mkList.forEach((m,i)=>m.y=60+i*((H-100)/Math.max(1,mkList.length-1)));
+const mdList=D.models.filter(m=>fs.some(f=>f.model===m.id));
+mdList.forEach(m=>{m.y=mean(fs.filter(f=>f.model===m.id).map(f=>f.y))});
+mdList.sort((a,b)=>a.y-b.y).forEach((m,i,arr)=>{if(i&&m.y-arr[i-1].y<90)m.y=arr[i-1].y+90});
+
+/* ---------- 그리기 ---------- */
+const svg=$('#g'), vp=$('#vp');
+const gE=el('g',{},vp), gN=el('g',{},vp);
+const colorOf=f=>D.cats[f.cat].color;
+const curve=(x1,y1,x2,y2)=>{const mx=(x1+x2)/2;return `M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`};
+const items=[]; // {f, paths:[], nodes}
+fs.forEach(f=>{
+  const e=EX[f.extract], mk=MK[f.marker], md=f.model?MD[f.model]:null, c=colorOf(f);
+  const g=el('g',{class:'fg'},gE);
+  const defs=[[X.ext+8,e.y,X.fin,f.y,(PP[f.paper].short+' 투여')],[X.fin,f.y,X.mk-8,mk.y,(SYM[f.dir]+' '+f.level)]];
+  if(md)defs.push([X.fin,f.y,X.md-8,md.y,'시험계']);
+  const edges=defs.map((d,i)=>{
+    const p=el('path',{d:curve(d[0],d[1],d[2],d[3]),fill:'none',stroke:i==0?'#cbd5e1':c,'stroke-width':i==0?.8:.9,'stroke-opacity':i==0?.9:.55,'stroke-dasharray':f.ok?'':'4 3'},g);
+    const hit=el('path',{d:curve(d[0],d[1],d[2],d[3]),fill:'none',stroke:'transparent','stroke-width':6,style:'cursor:pointer'},g);
+    hit.addEventListener('click',ev=>{ev.stopPropagation();select({t:'f',id:f.id})});
+    const mx=(d[0]+d[2])/2,my=(d[1]+d[3])/2,ang=Math.max(-60,Math.min(60,Math.atan2(d[3]-d[1],d[2]-d[0])*180/Math.PI));
+    const t=el('text',{x:mx,y:my-1.5,'font-size':5.5,fill:'#94a3b8','text-anchor':'middle',transform:`rotate(${ang} ${mx} ${my})`,class:'elab'},g);t.textContent=d[4];
+    return p;
+  });
+  const dot=el('circle',{cx:X.fin,cy:f.y,r:3.4,fill:f.ok?c:'#fff',stroke:c,'stroke-width':1.2,style:'cursor:pointer'},gN);
+  dot.addEventListener('click',ev=>{ev.stopPropagation();select({t:'f',id:f.id})});
+  const lab=el('text',{x:X.fin+8,y:f.y+2,'font-size':6,fill:'#334155',style:'cursor:pointer'},gN);
+  lab.textContent=`${f.paper} ${EX[f.extract].label.split(' · ')[0]} · ${mk.label} ${SYM[f.dir]}`;
+  lab.addEventListener('click',ev=>{ev.stopPropagation();select({t:'f',id:f.id})});
+  items.push({f,g,dot,lab});
+});
+function node(kind,o,x,anchor,label,color,sz){
+  const g=el('g',{style:'cursor:pointer'},gN);
+  if(kind==='sq')el('rect',{x:x-sz,y:o.y-sz,width:sz*2,height:sz*2,rx:3,fill:color},g);
+  else el('circle',{cx:x,cy:o.y,r:sz,fill:color},g);
+  const t=el('text',{x:anchor==='end'?x-sz-8:x+sz+8,y:o.y+4,'font-size':13,'text-anchor':anchor,fill:'#111827'},g);t.textContent=label;
+  g.addEventListener('click',ev=>{ev.stopPropagation();select({t:kind==='sq'?'e':kind==='c'?'m':'d',id:o.id})});
+  o.g=g;return g;
+}
+D.extracts.forEach(e=>node('sq',e,X.ext,'end',`${e.label} (${e.paper})`,'#2563eb',8));
+mkList.forEach(m=>node('c',m,X.mk,'start',m.label,D.cats[m.cat].color,7));
+mdList.forEach(m=>node('c',m,X.md,'start',m.label,'#475569',8));
+// 열 제목
+[['추출물',X.ext],['발견(점 1개 = 1건)',X.fin],['마커·성분',X.mk],['시험계',X.md]].forEach(([t,x])=>{const e=el('text',{x:x+(x===X.ext?-10:0),y:24,'font-size':13,'font-weight':700,fill:'#6b7280','text-anchor':x===X.ext?'end':'start'},gN);e.textContent=t});
+
+/* ---------- 필터·선택 ---------- */
+function visible(f){return state.papers.has(f.paper)&&state.cats.has(f.cat)}
+function related(sel){
+  if(!sel)return null;const s=new Set();
+  if(sel.t==='f')s.add(sel.id);
+  else fs.forEach(f=>{if((sel.t==='e'&&f.extract===sel.id)||(sel.t==='m'&&f.marker===sel.id)||(sel.t==='d'&&f.model===sel.id))s.add(f.id)});
+  return s;
+}
+function refresh(){
+  const rel=related(state.sel);const vis=fs.filter(visible);
+  const shownMk=new Set(vis.map(f=>f.marker)),shownEx=new Set(vis.map(f=>f.extract)),shownMd=new Set(vis.map(f=>f.model));
+  items.forEach(({f,g,dot,lab})=>{
+    const v=visible(f);g.style.display=dot.style.display=lab.style.display=v?'':'none';
+    const dim=rel&&!rel.has(f.id);const op=dim?.08:1;g.style.opacity=op;dot.style.opacity=op;lab.style.opacity=dim?.15:1;
+    g.querySelectorAll('.elab').forEach(t=>t.style.display=state.names&&(!rel||rel.has(f.id))?'':'none');
+  });
+  const live=rel?new Set([...rel].map(id=>fs.find(f=>f.id===id))):null;
+  const dimN=(o,shown,key)=>{const on=shown.has(o.id);o.g.style.display=on?'':'none';
+    o.g.style.opacity=(live&&![...live].some(f=>f[key]===o.id))?.2:1};
+  D.extracts.forEach(e=>dimN(e,shownEx,'extract'));mkList.forEach(m=>dimN(m,shownMk,'marker'));mdList.forEach(m=>dimN(m,shownMd,'model'));
+  renderSide();
+}
+function chips(){
+  $('#papers').innerHTML='';
+  D.papers.forEach(p=>{const n=D.findings.filter(f=>f.paper===p.id).length;
+    const b=document.createElement('button');b.className='chip'+(state.papers.has(p.id)?'':' off');b.innerHTML=`${p.id} <small>${n}</small>`;b.title=p.short;
+    b.onclick=()=>{state.papers.has(p.id)?state.papers.delete(p.id):state.papers.add(p.id);chips();refresh()};$('#papers').appendChild(b);$('#papers').appendChild(document.createTextNode(' '))});
+  $('#cats').innerHTML='';
+  catOrder.forEach(k=>{const n=D.findings.filter(f=>f.cat===k).length;if(!n)return;
+    const b=document.createElement('button');b.className='chip'+(state.cats.has(k)?'':' off');
+    b.innerHTML=`<span class="dot" style="background:${D.cats[k].color}"></span>${D.cats[k].label} <small>${n}</small>`;
+    b.onclick=()=>{state.cats.has(k)?state.cats.delete(k):state.cats.add(k);chips();refresh()};$('#cats').appendChild(b);$('#cats').appendChild(document.createTextNode(' '))});
+}
+function select(s){state.sel=s;refresh()}
+svg.addEventListener('click',()=>select(null));
+$('#names').onchange=e=>{state.names=e.target.checked;refresh()};
+
+/* ---------- 오른쪽 패널 ---------- */
+const esc=s=>String(s??'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function fRow(f){return `<div class="row" data-f="${f.id}"><b>${f.paper}</b> ${esc(EX[f.extract].label.split(' · ')[0])} → <b>${SYM[f.dir]}</b> ${esc(MK[f.marker].label)} <span class="mini">${esc(f.level)}${f.model?' · '+esc(MD[f.model].label):''}</span></div>`}
+function renderSide(){
+  const s=state.sel,side=$('#side');
+  if(!s){side.innerHTML=`<h4>읽는 법</h4><h2>점이나 선을 눌러 보세요</h2>
+   <p>왼쪽부터: 식물 추출물 → <b>발견</b> → 마커·성분 → 시험계(세포·동물). 발견 하나는 한 문장의 근거에서 나온 '추출물이 이 시험계에서 이 마커를 이렇게 바꿨다'는 사실입니다.</p>
+   <p>색은 효과 유형입니다. 선 이름은 <b>화살표 방향 + 측정 수준</b>(mRNA·인산화 단백질 등)입니다. <span class="dash"></span> 점선·빈 점은 PDF와 대조가 끝나지 않은 발견입니다. 지금은 없습니다.</p>
+   <p>마커를 누르면 <b>두 논문이 같은 마커를 어떻게 보고했는지</b> 나란히 볼 수 있습니다. 논문마다 표기가 다른 이름(Akt/AKT, MuRF1/MuRF-1)은 <b>시소러스.csv</b>에서 하나로 묶었습니다.</p>
+   <h4>논문</h4>${D.papers.map(p=>`<p><b>${p.id}</b> ${esc(p.title)}<br><span class="mini">${esc(p.journal)}</span></p>`).join('')}`;return}
+  let h='';
+  if(s.t==='f'){const f=fs.find(x=>x.id===s.id),e=EX[f.extract],m=MK[f.marker],md=f.model?MD[f.model]:null,c=D.conds[f.cond]||{};
+    h=`<h4>발견 ${f.id}</h4><h2>${esc(e.label.split(' · ')[0])} → ${esc(m.label)} ${SYM[f.dir]}</h2>
+    <p><span class="tag ${f.ok?'ok':'warn'}">${f.ok?'원문 대조 완료':'확인 필요'}</span><span class="tag" style="background:${D.cats[f.cat].color}">${D.cats[f.cat].label}</span></p>
+    <table class="kv"><tr><td>논문</td><td>${f.paper} · ${esc(PP[f.paper].journal)}</td></tr><tr><td>추출물</td><td>${esc(e.label)}</td></tr>
+    <tr><td>시험계</td><td>${md?esc(md.label):'—'}</td></tr>${c.inducer?`<tr><td>유도</td><td>${esc(c.inducer)}</td></tr><tr><td>처리</td><td>${esc(c.treat)}</td></tr>`:''}
+    <tr><td>마커</td><td>${esc(m.label)} <span class="mini">${esc(m.en)}</span></td></tr><tr><td>결과</td><td>${SYM[f.dir]} ${DIRTXT[f.dir]} (${esc(f.level)})</td></tr><tr><td>쪽</td><td>PDF p.${f.page}</td></tr></table>
+    <h4 style="margin-top:14px">근거(원문)</h4><blockquote>${esc(f.quote)}</blockquote>
+    <p class="mini">같은 마커의 다른 발견은 마커를 눌러 보세요.</p>`;}
+  else if(s.t==='m'){const m=MK[s.id],l=fs.filter(f=>f.marker===m.id);
+    const per=D.papers.map(p=>{const x=l.filter(f=>f.paper===p.id);return `<tr><td>${p.id}</td><td>${x.length?[...new Set(x.map(f=>SYM[f.dir]+' '+f.level))].join(', '):'<span class="mini">측정 없음</span>'}</td></tr>`}).join('');
+    h=`<h4>마커</h4><h2>${esc(m.label)}</h2><p><span class="tag" style="background:${D.cats[m.cat].color}">${D.cats[m.cat].label}</span></p>
+    <table class="kv"><tr><td>영문</td><td>${esc(m.en)}</td></tr>${m.bt?`<tr><td>상위어</td><td>${esc(m.bt)}</td></tr>`:''}<tr><td>표기 변형</td><td>${esc(m.variants.join(' · '))}</td></tr>${m.note?`<tr><td>비고</td><td>${esc(m.note)}</td></tr>`:''}</table>
+    <h4 style="margin-top:14px">논문별 결과</h4><table class="kv">${per}</table><h4 style="margin-top:14px">발견 ${l.length}건</h4>${l.map(fRow).join('')}`;}
+  else if(s.t==='e'){const e=EX[s.id],l=fs.filter(f=>f.extract===e.id);
+    const by={};l.forEach(f=>{by[f.cat]=(by[f.cat]||0)+1});
+    h=`<h4>추출물</h4><h2>${esc(e.label)}</h2><p class="mini">${e.paper} · ${esc(PP[e.paper].journal)}</p><p>발견 ${l.length}건</p>
+    <table class="kv">${Object.entries(by).map(([k,n])=>`<tr><td><span class="dot" style="background:${D.cats[k].color}"></span></td><td>${D.cats[k].label} ${n}건</td></tr>`).join('')}</table><h4 style="margin-top:14px">발견</h4>${l.map(fRow).join('')}`;}
+  else{const m=MD[s.id],l=fs.filter(f=>f.model===m.id);
+    h=`<h4>시험계</h4><h2>${esc(m.label)}</h2><p>발견 ${l.length}건 (${[...new Set(l.map(f=>f.paper))].join(', ')})</p>${l.map(fRow).join('')}`;}
+  side.innerHTML=h;
+  side.querySelectorAll('[data-f]').forEach(r=>r.onclick=()=>select({t:'f',id:r.dataset.f}));
+}
+
+/* ---------- 이동·확대 ---------- */
+let V={x:0,y:0,k:1};
+const apply=()=>vp.setAttribute('transform',`translate(${V.x},${V.y}) scale(${V.k})`);
+function fit(){const r=svg.getBoundingClientRect(),bx=[-460,0,X.md+300,H];
+  const k=Math.min(r.width/(bx[2]-bx[0]),r.height/(bx[3]-bx[1]));V={k,x:-bx[0]*k+(r.width-(bx[2]-bx[0])*k)/2,y:-bx[1]*k+(r.height-(bx[3]-bx[1])*k)/2};apply()}
+svg.addEventListener('wheel',e=>{e.preventDefault();const r=svg.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top,f=e.deltaY<0?1.15:1/1.15;
+  const nk=Math.max(.15,Math.min(8,V.k*f));V.x=mx-(mx-V.x)*nk/V.k;V.y=my-(my-V.y)*nk/V.k;V.k=nk;apply()},{passive:false});
+let dr=null;
+svg.addEventListener('pointerdown',e=>{dr={x:e.clientX,y:e.clientY,vx:V.x,vy:V.y,m:false}});
+window.addEventListener('pointermove',e=>{if(!dr)return;const dx=e.clientX-dr.x,dy=e.clientY-dr.y;if(Math.abs(dx)+Math.abs(dy)>3){dr.m=true;svg.classList.add('drag')}
+  if(dr.m){V.x=dr.vx+dx;V.y=dr.vy+dy;apply()}});
+window.addEventListener('pointerup',()=>{svg.classList.remove('drag');setTimeout(()=>dr=null,0)});
+svg.addEventListener('click',e=>{if(dr&&dr.m)e.stopPropagation()},true);
+$('#fit').onclick=fit;$('#reset').onclick=()=>{state.papers=new Set(D.papers.map(p=>p.id));state.cats=new Set(catOrder);state.sel=null;chips();refresh();fit()};
+window.addEventListener('resize',fit);
+chips();refresh();fit();
+</script></body></html>

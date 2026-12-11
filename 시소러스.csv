@@ -1,0 +1,51 @@
+﻿용어ID,분류,대표어(한),대표어(영),변형·동의어(원문 출현 문헌),상위어(BT),하위어(NT),관련어(RT),효과분류,비고
+T01,질환,근위축,muscle atrophy,muscle atrophy[P01|P02] | muscle wasting[P01|P02] | muscle loss[P01|P02],,근감소증(T02),덱사메타손(DEX)(T80),,단백질 분해가 합성을 넘어 근육량·섬유 크기·기능이 줄어드는 상태(P02 서론)
+T02,질환,근감소증,sarcopenia,sarcopenia[P01|P02],근위축(T01),,,,연령성. 두 논문의 DEX 모델은 이것과 다름(P01 명시)
+T03,분류,단백질 합성 경로,protein synthesis pathway,,,PI3K/Akt/mTOR 경로(T10),,단백질 합성·근분화,분류 노드
+T10,경로,PI3K/Akt/mTOR 경로,PI3K/Akt/mTOR pathway,PI3K/AKT pathway[P01|P02] | PI3K/Akt pathway[P01|P02] | PI3K/Akt/mTOR[P01|P02] | PI3K/AKT/mTOR[P01|P02],단백질 합성 경로(T03),PI3K(T11) | Akt(T12) | mTOR(T13) | p70S6K(T14) | 4EBP1(T15),FoxO3a(T23),단백질 합성·근분화,
+T11,마커,PI3K,phosphoinositide 3-kinase,PI3K[P01|P02] | p-PI3K[P02] | phosphoinositide 3-kinase[P02],PI3K/Akt/mTOR 경로(T10),,,단백질 합성·근분화,P01: mRNA / P02: 인산화 단백질
+T12,마커,Akt,protein kinase B,Akt[P01|P02] | AKT[P01] | p-Akt[P02] | protein kinase B[P02],PI3K/Akt/mTOR 경로(T10),,FoxO3a(T23),단백질 합성·근분화,"대소문자 표기만 다름(P01 AKT, P02 Akt)"
+T13,마커,mTOR,mammalian target of rapamycin,mTOR[P01|P02] | p-mTOR[P02] | mammalian target of rapamycin[P02],PI3K/Akt/mTOR 경로(T10),,,단백질 합성·근분화,
+T14,마커,p70S6K,p70 ribosomal S6 kinase,p70S6K[P02] | p-p70S6K[P02] | S6K1[P01] | p70 ribosomal S6 kinase[P02],PI3K/Akt/mTOR 경로(T10),,,단백질 합성·근분화,S6K1 = p70S6K 는 일반 지식 기반 동일시(두 논문이 다른 표기 사용)
+T15,마커,4EBP1,4E-binding protein 1,4EBP1[P02] | p-4EBP1[P02] | 4E-binding protein 1[P02],PI3K/Akt/mTOR 경로(T10),,,단백질 합성·근분화,
+T04,분류,단백질 분해,protein degradation,,,유비퀴틴–프로테아솜계(T20) | FoxO3a(T23) | myostatin(T24),,단백질 분해,분류 노드
+T20,경로,유비퀴틴–프로테아솜계,ubiquitin-proteasome system,ubiquitin proteasome system[P01] | ubiquitin-proteasome system[P01|P02] | E3 ubiquitin ligase[P01|P02] | E3 ubiquitin ligases[P01|P02],단백질 분해(T04),MuRF1(T21) | atrogin-1(T22),,단백질 분해,
+T21,마커,MuRF1,muscle RING-finger protein-1,MuRF1[P01|P02] | MuRF-1[P01] | muscle RING-finger protein-1[P02],유비퀴틴–프로테아솜계(T20),,FoxO3a(T23) | myostatin(T24),단백질 분해,"P01 MuRF-1, P02 MuRF1"
+T22,마커,atrogin-1,muscle atrophy F-box,atrogin-1[P01|P02] | Atrogin-1[P01|P02] | muscle atrophy F-box[P02],유비퀴틴–프로테아솜계(T20),,,단백질 분해,
+T23,마커,FoxO3a,forkhead box O3a,FoxO3a[P02] | p-FoxO3a[P02] | forkhead box O3a[P02],단백질 분해(T04),,PI3K/Akt/mTOR 경로(T10) | Akt(T12) | MuRF1(T21),단백질 분해,P02만 측정. Akt 인산화가 핵 이동을 막음
+T24,마커,myostatin,myostatin,myostatin[P01|P02] | Myostatin[P01|P02] | Mstn[P02],단백질 분해(T04),,MuRF1(T21),단백질 분해,P02만 측정. P01은 논의에서만 언급
+T05,분류,근분화·근섬유,myogenic differentiation,,,MyoD(T31) | myogenin(T32) | MHC(T33) | 근섬유 type 2(T34),,단백질 합성·근분화,분류 노드
+T31,마커,MyoD,myoblast determination protein 1,MyoD[P01|P02] | myoblast determination protein[P02],근분화·근섬유(T05),,,단백질 합성·근분화,
+T32,마커,myogenin,myogenin (MyoG),myogenin[P01|P02] | MyoG[P02],근분화·근섬유(T05),,,단백질 합성·근분화,"P01 myogenin, P02 MyoG"
+T33,마커,MHC,myosin heavy chain,MHC[P02] | myosin heavy chain[P02],근분화·근섬유(T05),,근섬유 type 2(T34),단백질 합성·근분화,
+T34,마커,근섬유 type 2,type 2 muscle fiber (Myh2/1/4),type 2[P01] | Myh2[P01],근분화·근섬유(T05),,MHC(T33),단백질 합성·근분화,P01 만 측정(Myh 계열 mRNA). MHC 와 관련어
+T06,분류,IGF-1 신호,IGF-1 signaling,,,IGF-1R(T35) | IGF-1(T36),,단백질 합성·근분화,분류 노드
+T35,마커,IGF-1R,IGF-1 receptor,IGF-1R[P01] | IGF-1 receptor[P01],IGF-1 신호(T06),,IGF-1(T36),단백질 합성·근분화,
+T36,마커,IGF-1,insulin-like growth factor 1,IGF-1[P01|P02],IGF-1 신호(T06),,IGF-1R(T35),단백질 합성·근분화,
+T07,분류,항산화 효소,antioxidant enzymes,antioxidant enzymes[P02],,CAT(T41) | SOD(T42) | GPx(T43),,항산화·항염증,분류 노드
+T41,마커,CAT,catalase,CAT[P02] | catalase[P02],항산화 효소(T07),,,항산화·항염증,
+T42,마커,SOD,superoxide dismutase,SOD[P02] | superoxide dismutase[P02],항산화 효소(T07),,,항산화·항염증,
+T43,마커,GPx,glutathione peroxidase,GPx[P02] | glutathione peroxidase[P02],항산화 효소(T07),,,항산화·항염증,
+T08,분류,염증 매개체,inflammatory mediators,,,NF-κB(T51) | TNF-α(T52) | IL-6(T53) | IL-1β(T54) | IL-10(T55),,항산화·항염증,분류 노드
+T51,마커,NF-κB,nuclear factor-kappa B,NF-κB[P01|P02] | p-NF-κB[P02] | nuclear factor-kappa B[P02],염증 매개체(T08),,TNF-α(T52) | IL-6(T53) | IL-1β(T54) | 활성산소종(ROS)(T90),항산화·항염증,P02: 인산화 단백질
+T52,마커,TNF-α,tumor necrosis factor-alpha,TNF-α[P01|P02] | tumor necrosis factor-alpha[P02],염증 매개체(T08),,NF-κB(T51) | IL-10(T55),항산화·항염증,
+T53,마커,IL-6,interleukin-6,IL-6[P01|P02] | interleukin-6[P01|P02],염증 매개체(T08),,NF-κB(T51),항산화·항염증,
+T54,마커,IL-1β,interleukin-1 beta,IL-1β[P01|P02] | interleukin-1 beta[P02],염증 매개체(T08),,NF-κB(T51),항산화·항염증,
+T55,마커,IL-10,interleukin-10,IL-10[P01],염증 매개체(T08),,TNF-α(T52),항산화·항염증,항염증 사이토카인. P01 만 측정
+T09,분류,근육 표현형,muscle phenotype,,,근육 무게(T61) | 근섬유 단면적(CSA)(T62) | 악력(T63) | 운동 지구력(T64) | 체중(T65),,근육 형태·기능,분류 노드
+T61,마커,근육 무게,muscle weight,muscle weight[P01|P02] | muscle weights[P01] | muscle mass[P01|P02],근육 표현형(T09),,,근육 형태·기능,
+T62,마커,근섬유 단면적(CSA),cross-sectional area,CSA[P01|P02] | cross-sectional area[P01|P02],근육 표현형(T09),,,근육 형태·기능,
+T63,마커,악력,grip strength,grip strength[P01|P02],근육 표현형(T09),,,근육 형태·기능,
+T64,마커,운동 지구력,exercise capacity / endurance,running distance[P02] | exercise endurance[P02] | running capacity[P02],근육 표현형(T09),,,근육 형태·기능,P02 트레드밀
+T65,마커,체중,body weight,body weight[P01|P02],근육 표현형(T09),,,근육 형태·기능,
+T70,원료,부추,Allium tuberosum,Allium tuberosum[P01] | garlic chives[P01] | AT[P01],,부추 추출물(ATE)(T71),,,
+T71,추출물,부추 추출물(ATE),Allium tuberosum extract,ATE[P01] | Allium tuberosum extract[P01],부추(T70),,,,50% 에탄올 추출
+T72,원료,금목서,Osmanthus fragrans,Osmanthus fragrans[P02] | fragrant olive[P02] | O. fragrans[P02],,금목서 꽃 물추출물(OFWE)(T73),,,
+T73,추출물,금목서 꽃 물추출물(OFWE),Osmanthus fragrans water extract,OFWE[P02] | Osmanthus fragrans water extract[P02],금목서(T72),acteoside(T74),acteoside(T74),,증류수 추출
+T74,성분,acteoside,acteoside,acteoside[P02],금목서 꽃 물추출물(OFWE)(T73),,금목서 꽃 물추출물(OFWE)(T73),성분,OFWE 표준화 지표 5.35%
+T80,유도제,덱사메타손(DEX),dexamethasone,DEX[P01|P02] | dexamethasone[P01|P02],글루코코르티코이드(T81),,근위축(T01),,합성 글루코코르티코이드. 근위축 유도
+T81,분류,글루코코르티코이드,glucocorticoids (GCs),GCs[P02] | glucocorticoids[P01|P02] | glucocorticoid[P01|P02],,덱사메타손(DEX)(T80),,,T80 의 상위어
+T82,시험계,C2C12 근관세포,C2C12 myotubes,C2C12[P01|P02] | C2C12 myotubes[P01|P02] | C2C12 myotube[P01|P02],,,,,
+T83,시험계,ICR 마우스,ICR mice,ICR mice[P01] | ICR[P01],,,,,P01
+T84,시험계,C57BL/6 마우스,C57BL/6 mice,C57BL/6[P02],,,,,P02
+T90,개념,활성산소종(ROS),reactive oxygen species,ROS[P02] | reactive oxygen species[P02],,,NF-κB(T51),,"P02 논의에서 근위축 기전으로 언급, 직접 측정은 없음"
