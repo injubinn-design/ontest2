@@ -1,220 +1,241 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>식물 추출물·세포/동물 모델·마커 (P01–P02)</title>
+<title>근위축 식물 추출물 — 관계 그래프</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:'Malgun Gothic','Apple SD Gothic Neo',system-ui,sans-serif;color:#111827;background:#fff;height:100vh;display:flex;flex-direction:column}
-header{padding:14px 26px 10px}
-h1{margin:0;font-size:26px;letter-spacing:-.3px}
-.sub{margin:6px 0 0;color:#4b5563;font-size:15px}
-.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:10px 26px;border-top:1px solid #e5e7eb}
-.lbl{color:#6b7280;font-size:14px}
-.chip{display:inline-flex;align-items:center;gap:8px;border:1.5px solid #374151;border-radius:999px;padding:6px 15px;background:#fff;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit;color:#111827}
-.chip small{font-weight:400;color:#6b7280;font-size:13px}
-.chip.off{opacity:.35}
-.dot{width:12px;height:12px;border-radius:50%;display:inline-block}
-.btn{border:1px solid #d1d5db;background:#fff;border-radius:8px;padding:8px 16px;font-size:16px;cursor:pointer;font-family:inherit}
+body{margin:0;font-family:'Malgun Gothic','Apple SD Gothic Neo',system-ui,sans-serif;color:#111827;background:#fff;height:100vh;display:flex;flex-direction:column;font-size:14px}
+#top{padding:10px 18px 8px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;border-bottom:1px solid #e5e7eb}
+body.embed #top{display:none}
+#top h1{font-size:20px;margin:0}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:10px 18px 4px}
+.row2{padding:4px 18px 10px;border-bottom:1px solid #e5e7eb}
+input[type=search]{padding:8px 12px;border:1px solid #d1d5db;border-radius:8px;font:inherit;font-size:14px;width:230px}
+label.ck{display:inline-flex;align-items:center;gap:5px;cursor:pointer;font-size:14px;white-space:nowrap}
+label.ck i{font-style:normal;font-size:15px;line-height:1}
+.btn{border:1px solid #d1d5db;background:#fff;border-radius:8px;padding:7px 16px;font:inherit;cursor:pointer}
 .btn:hover{background:#f3f4f6}
-label.ck{display:flex;align-items:center;gap:7px;font-size:16px;cursor:pointer}
-main{flex:1;display:flex;min-height:0;border-top:1px solid #e5e7eb}
-#stage{flex:1;position:relative;min-width:0;background:#fff}
-svg#g{width:100%;height:100%;cursor:grab;display:block}
+.chip{border:1.5px solid #374151;border-radius:999px;background:#fff;padding:3px 12px;font:inherit;font-size:13px;cursor:pointer;font-weight:700}
+.chip small{font-weight:400;color:#6b7280;margin-left:4px}.chip.off{opacity:.35}
+.info{color:#4b5563;font-size:13px}
+main{flex:1;display:flex;min-height:0}
+#stage{flex:1;min-width:0;position:relative}
+svg#g{width:100%;height:100%;display:block;cursor:grab;background:#fff}
 svg#g.drag{cursor:grabbing}
-aside{width:400px;border-left:1px solid #e5e7eb;padding:22px 26px;overflow:auto;font-size:15px;line-height:1.7}
-aside h4{margin:0 0 6px;font-size:13px;letter-spacing:1.5px;color:#6b7280;font-weight:400}
-aside h2{margin:6px 0 12px;font-size:22px}
-aside p{margin:0 0 12px;color:#374151}
-.tag{display:inline-block;padding:1px 9px;border-radius:999px;font-size:12px;color:#fff;margin-right:6px}
-.ok{background:#16a34a}.warn{background:#d97706}
-table.kv{border-collapse:collapse;width:100%;font-size:14px}
-table.kv td{padding:4px 6px 4px 0;vertical-align:top;border-bottom:1px solid #f3f4f6}
-table.kv td:first-child{color:#6b7280;white-space:nowrap;width:76px}
-blockquote{margin:10px 0;padding:8px 12px;border-left:3px solid #cbd5e1;background:#f8fafc;font-size:13.5px;color:#334155}
-.mini{font-size:13px;color:#6b7280}
-.row{cursor:pointer;padding:5px 8px;border-radius:6px;border:1px solid #eef2f7;margin:4px 0;font-size:13.5px}
-.row:hover{background:#f1f5f9}
-.dash{display:inline-block;width:22px;border-top:2px dashed #6b7280;vertical-align:middle;margin:0 4px}
+aside{width:410px;border-left:1px solid #e5e7eb;padding:18px 22px;overflow:auto;line-height:1.65}
+aside h2{margin:6px 0 2px;font-size:21px}
+aside h3{margin:18px 0 8px;font-size:14px;color:#374151}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{border:1px solid #cbd5e1;border-radius:999px;padding:1px 10px;font-size:12px;color:#475569}
+.mini{color:#6b7280;font-size:12.5px}
+table.kv{border-collapse:collapse;width:100%;font-size:13.5px}
+table.kv td{padding:6px 8px 6px 0;border-bottom:1px solid #e5e7eb;vertical-align:top}
+table.kv td:first-child{font-weight:700;width:64px;white-space:nowrap;color:#374151}
+a.n{color:#2563eb;text-decoration:underline;cursor:pointer}
+details.rel{margin:6px 0;border-bottom:1px solid #f1f5f9;padding-bottom:6px}
+details.rel>summary{cursor:pointer;font-size:14px;list-style:none}
+details.rel>summary::-webkit-details-marker{display:none}
+details.rel>summary:before{content:'▸ ';color:#94a3b8}details.rel[open]>summary:before{content:'▾ '}
+.ev{margin:6px 0 8px;font-size:12.5px}
+.ev .m{color:#6b7280;margin-bottom:3px}
+.ev blockquote{margin:0;padding:8px 10px;background:#f3f4f6;border-radius:6px;max-height:130px;overflow:auto;color:#374151;line-height:1.55}
+mark{background:#fde68a;padding:0 1px}
+.warn{color:#b45309;font-weight:700}
 text{font-family:inherit;user-select:none}
 </style></head><body>
-<header>
-  <h1>식물 추출물, 세포·동물 모델과 마커 (P01–P02)</h1>
-  <p class="sub">작은 점 하나는 <b>발견.csv</b>의 발견 1건입니다. 점이나 선을 누르면 근거가 보입니다. 생성 <span id="date"></span>.</p>
-</header>
-<div class="bar" id="bar1"><span class="lbl">논문</span><span id="papers"></span><span class="lbl" style="margin-left:14px">효과 유형</span><span id="cats"></span></div>
-<div class="bar" style="border-top:0;padding-top:0">
-  <input id="q" type="search" placeholder="이름 찾기 (마커·추출물·시험계·표기 변형·문장)" style="padding:8px 14px;border:1px solid #d1d5db;border-radius:8px;font:inherit;font-size:16px;width:340px"><label class="ck"><input type="checkbox" id="names" checked> 선 이름 모두 보기</label>
-  <button class="btn" id="fit">맞춤</button><button class="btn" id="reset">초기화</button>
-  <span class="mini">휠 = 확대/축소 · 끌기 = 이동</span>
+<div id="top"><h1>근위축 식물 추출물 — 관계 그래프</h1><span class="info" id="stats"></span></div>
+<div class="row">
+  <input type="search" id="q" placeholder="이름 찾기 (예: Akt, 악력, MAFbx)">
+  <span id="types"></span>
+  <label class="ck"><input type="checkbox" id="find" checked> 발견 관계</label>
+  <label class="ck"><input type="checkbox" id="names" checked> 선 이름</label>
 </div>
-<main>
-  <div id="stage"><svg id="g"><g id="vp"></g></svg></div>
-  <aside id="side"></aside>
-</main>
+<div class="row row2"><button class="btn" id="fit">전체 보기</button><span id="papers"></span><span class="info" id="iso"></span></div>
+<main><div id="stage"><svg id="g"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9ca3af"/></marker></defs><g id="vp"></g></svg></div><aside id="side"></aside></main>
 <script>
-if(location.search.includes('embed'))document.querySelector('header').style.display='none';
-const D = /*__DATA__*/null;
-const SYM = {up:'↑',down:'↓',ns:'＝',info:'•'};
-const DIRTXT = {up:'증가/회복',down:'감소/억제',ns:'유의한 변화 없음',info:'정보'};
-const NS='http://www.w3.org/2000/svg';
-const $=s=>document.querySelector(s);
+const D=/*__DATA__*/null;
+if(location.search.includes('embed'))document.body.classList.add('embed');
+const NS='http://www.w3.org/2000/svg',$=s=>document.querySelector(s);
 const el=(t,a={},p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
-$('#date').textContent=D.date;
-const byId=(arr)=>Object.fromEntries(arr.map(x=>[x.id,x]));
-const EX=byId(D.extracts), MD=byId(D.models), MK=byId(D.markers), PP=byId(D.papers);
-const catOrder=Object.keys(D.cats);
+const esc=s=>String(s??'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const TY=Object.fromEntries(D.types.map(t=>[t.id,t]));
+const N=D.nodes,NID=Object.fromEntries(N.map(n=>[n.id,n])),E=D.edges;
+const GLYPH={square:'■',star:'★',diamond:'◆',circle:'●',hex:'⬢',tri:'▲'};
+const st={types:new Set(D.types.filter(t=>t.on).map(t=>t.id)),papers:new Set(D.papers.map(p=>p.id)),find:true,names:true,sel:null,q:''};
+$('#stats').textContent=`용어 ${N.length-D.papers.length} · 관계 ${E.length} · 발견 ${D.nF} · 논문 ${D.papers.length} · 출처: ${D.src}`;
 
-/* ---------- 상태 ---------- */
-const state={papers:new Set(D.papers.map(p=>p.id)), cats:new Set(catOrder), sel:null, names:true, q:''};
+/* ---------- 가시성 ---------- */
+const nodeOn=n=>st.types.has(n.type);
+function edgeOn(e){
+  const a=NID[e.s],b=NID[e.t];if(!nodeOn(a)||!nodeOn(b))return false;
+  if(e.kind==='find'&&!st.find)return false;
+  if(e.kind==='find'||e.kind==='doc')return e.ev.some(v=>st.papers.has(v.paper));
+  if(e.kind==='struct'&&e.ev.some(v=>v.paper))return e.ev.some(v=>!v.paper||st.papers.has(v.paper));
+  return true;
+}
+let VE=[],VN=[],ISO=[];
+function compute(){
+  VE=E.filter(edgeOn);const deg={};VE.forEach(e=>{deg[e.s]=1;deg[e.t]=1});
+  VN=N.filter(n=>nodeOn(n)&&deg[n.id]);ISO=N.filter(n=>nodeOn(n)&&!deg[n.id]);
+}
 
-/* ---------- 레이아웃 ---------- */
-const X={ext:0,fin:560,mk:1120,md:1640}, GAP=15;
-const fs=[...D.findings].sort((a,b)=>a.paper.localeCompare(b.paper)||(a.model||'').localeCompare(b.model||'')||catOrder.indexOf(a.cat)-catOrder.indexOf(b.cat)||MK[a.marker].label.localeCompare(MK[b.marker].label,'ko'));
-fs.forEach((f,i)=>f.y=60+i*GAP);
-const H=60+fs.length*GAP+40;
-const mean=a=>a.reduce((s,v)=>s+v,0)/a.length;
-D.extracts.forEach(e=>{const l=fs.filter(f=>f.extract===e.id);e.y=mean(l.map(f=>f.y))});
-const mkList=D.markers.filter(m=>fs.some(f=>f.marker===m.id)).sort((a,b)=>catOrder.indexOf(a.cat)-catOrder.indexOf(b.cat)||a.label.localeCompare(b.label,'ko'));
-mkList.forEach((m,i)=>m.y=60+i*((H-100)/Math.max(1,mkList.length-1)));
-const mdList=D.models.filter(m=>fs.some(f=>f.model===m.id));
-mdList.forEach(m=>{m.y=mean(fs.filter(f=>f.model===m.id).map(f=>f.y))});
-mdList.sort((a,b)=>a.y-b.y).forEach((m,i,arr)=>{if(i&&m.y-arr[i-1].y<90)m.y=arr[i-1].y+90});
+/* ---------- 힘 기반 배치 ---------- */
+function rnd(seed){return()=>{seed=(seed+0x6D2B79F5)|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const R=rnd(7);
+N.forEach(n=>{const a=R()*6.283,r=120+R()*240;n.x=Math.cos(a)*r;n.y=Math.sin(a)*r;n.vx=n.vy=0;
+  n.r=n.type==='extract'?16:n.type==='plant'||n.type==='system'||n.type==='inducer'?10:9});
+[['T71',-260,40],['T73',0,-200],['T75',260,40]].forEach(([id,x,y])=>{if(NID[id]){NID[id].x=x;NID[id].y=y}});
+function simulate(iters){
+  const ids=new Set(VN.map(n=>n.id)),es=VE.filter(e=>ids.has(e.s)&&ids.has(e.t));
+  for(let k=0;k<iters;k++){
+    const al=1-k/iters;
+    for(let i=0;i<VN.length;i++)for(let j=i+1;j<VN.length;j++){
+      const a=VN[i],b=VN[j];let dx=a.x-b.x,dy=a.y-b.y,d2=dx*dx+dy*dy+.01;if(d2>200000)continue;
+      const d=Math.sqrt(d2),f=(5600/d2)*(.4+al*.6),fx=dx/d*f,fy=dy/d*f;a.vx+=fx;a.vy+=fy;b.vx-=fx;b.vy-=fy;
+      const m=a.r+b.r+28;if(d<m){const p=(m-d)*.06;a.vx+=dx/d*p;a.vy+=dy/d*p;b.vx-=dx/d*p;b.vy-=dy/d*p}}
+    es.forEach(e=>{const a=NID[e.s],b=NID[e.t];let dx=b.x-a.x,dy=b.y-a.y;const d=Math.sqrt(dx*dx+dy*dy)||1;
+      const L=e.kind==='bt'?70:e.kind==='find'?110:90,f=(d-L)*.03;a.vx+=dx/d*f;a.vy+=dy/d*f;b.vx-=dx/d*f;b.vy-=dy/d*f});
+    VN.forEach(n=>{n.vx-=n.x*.003;n.vy-=n.y*.003;n.vx*=.8;n.vy*=.8;
+      const s=Math.hypot(n.vx,n.vy);if(s>14){n.vx*=14/s;n.vy*=14/s}n.x+=n.vx;n.y+=n.vy});
+  }
+}
+function placeIso(){
+  const xs=VN.map(n=>n.x),ys=VN.map(n=>n.y);const maxY=(ys.length?Math.max(...ys):0)+110,minX=xs.length?Math.min(...xs):-300;
+  ISO.forEach((n,i)=>{n.x=minX+i*62;n.y=maxY});
+}
 
 /* ---------- 그리기 ---------- */
-const svg=$('#g'), vp=$('#vp');
-const gE=el('g',{},vp), gN=el('g',{},vp);
-const colorOf=f=>D.cats[f.cat].color;
-const curve=(x1,y1,x2,y2)=>{const mx=(x1+x2)/2;return `M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`};
-const items=[]; // {f, paths:[], nodes}
-fs.forEach(f=>{
-  const e=EX[f.extract], mk=MK[f.marker], md=f.model?MD[f.model]:null, c=colorOf(f);
-  const g=el('g',{class:'fg'},gE);
-  const defs=[[X.ext+8,e.y,X.fin,f.y,(PP[f.paper].short+' 투여')],[X.fin,f.y,X.mk-8,mk.y,(SYM[f.dir]+' '+f.level)]];
-  if(md)defs.push([X.fin,f.y,X.md-8,md.y,'시험계']);
-  const edges=defs.map((d,i)=>{
-    const p=el('path',{d:curve(d[0],d[1],d[2],d[3]),fill:'none',stroke:i==0?'#cbd5e1':c,'stroke-width':i==0?.8:.9,'stroke-opacity':i==0?.9:.55,'stroke-dasharray':f.ok?'':'4 3'},g);
-    const hit=el('path',{d:curve(d[0],d[1],d[2],d[3]),fill:'none',stroke:'transparent','stroke-width':6,style:'cursor:pointer'},g);
-    hit.addEventListener('click',ev=>{ev.stopPropagation();select({t:'f',id:f.id})});
-    const mx=(d[0]+d[2])/2,my=(d[1]+d[3])/2,ang=Math.max(-60,Math.min(60,Math.atan2(d[3]-d[1],d[2]-d[0])*180/Math.PI));
-    const t=el('text',{x:mx,y:my-1.5,'font-size':5.5,fill:'#94a3b8','text-anchor':'middle',transform:`rotate(${ang} ${mx} ${my})`,class:'elab'},g);t.textContent=d[4];
-    return p;
-  });
-  const dot=el('circle',{cx:X.fin,cy:f.y,r:3.4,fill:f.ok?c:'#fff',stroke:c,'stroke-width':1.2,style:'cursor:pointer'},gN);
-  dot.addEventListener('click',ev=>{ev.stopPropagation();select({t:'f',id:f.id})});
-  const lab=el('text',{x:X.fin+8,y:f.y+2,'font-size':6,fill:'#334155',style:'cursor:pointer'},gN);
-  lab.textContent=`${f.paper} ${EX[f.extract].label.split(' · ')[0]} · ${mk.label} ${SYM[f.dir]}`;
-  lab.addEventListener('click',ev=>{ev.stopPropagation();select({t:'f',id:f.id})});
-  items.push({f,g,dot,lab});
-});
-function node(kind,o,x,anchor,label,color,sz){
-  const g=el('g',{style:'cursor:pointer'},gN);
-  if(kind==='sq')el('rect',{x:x-sz,y:o.y-sz,width:sz*2,height:sz*2,rx:3,fill:color},g);
-  else el('circle',{cx:x,cy:o.y,r:sz,fill:color},g);
-  const t=el('text',{x:anchor==='end'?x-sz-8:x+sz+8,y:o.y+4,'font-size':13,'text-anchor':anchor,fill:'#111827'},g);t.textContent=label;
-  g.addEventListener('click',ev=>{ev.stopPropagation();select({t:kind==='sq'?'e':kind==='c'?'m':'d',id:o.id})});
-  o.g=g;return g;
+const svg=$('#g'),vp=$('#vp'),gE=el('g',{},vp),gN=el('g',{},vp);
+const poly=pts=>pts.map(p=>p.join(',')).join(' ');
+function shape(g,t,r,color){
+  const a={fill:color,stroke:'#fff','stroke-width':1.2};
+  if(t==='square')return el('rect',{x:-r,y:-r,width:2*r,height:2*r,rx:2,...a},g);
+  if(t==='circle')return el('circle',{r,...a},g);
+  if(t==='diamond')return el('polygon',{points:poly([[0,-r*1.2],[r*1.2,0],[0,r*1.2],[-r*1.2,0]]),...a},g);
+  if(t==='tri')return el('polygon',{points:poly([[0,-r*1.15],[r*1.1,r*.85],[-r*1.1,r*.85]]),...a},g);
+  if(t==='hex')return el('polygon',{points:poly([0,1,2,3,4,5].map(i=>[Math.cos(i*Math.PI/3)*r*1.15,Math.sin(i*Math.PI/3)*r*1.15])),...a},g);
+  const p=[];for(let i=0;i<10;i++){const rr=i%2?r*.48:r*1.15,an=-Math.PI/2+i*Math.PI/5;p.push([Math.cos(an)*rr,Math.sin(an)*rr])}
+  return el('polygon',{points:poly(p),...a},g);
 }
-D.extracts.forEach(e=>node('sq',e,X.ext,'end',`${e.label} (${e.paper})`,'#2563eb',8));
-mkList.forEach(m=>node('c',m,X.mk,'start',m.label,D.cats[m.cat].color,7));
-mdList.forEach(m=>node('c',m,X.md,'start',m.label,'#475569',8));
-// 열 제목
-[['추출물',X.ext],['발견(점 1개 = 1건)',X.fin],['마커·성분',X.mk],['시험계',X.md]].forEach(([t,x])=>{const e=el('text',{x:x+(x===X.ext?-10:0),y:24,'font-size':13,'font-weight':700,fill:'#6b7280','text-anchor':x===X.ext?'end':'start'},gN);e.textContent=t});
-
-/* ---------- 필터·선택 ---------- */
-function visible(f){return state.papers.has(f.paper)&&state.cats.has(f.cat)}
 function matchSet(){
-  const q=state.q.trim().toLowerCase();if(!q)return null;const s=new Set();
-  const has=(...a)=>a.some(x=>String(x||'').toLowerCase().includes(q));
-  fs.forEach(f=>{const m=MK[f.marker],e=EX[f.extract],d=f.model?MD[f.model]:null;
-    if(has(m.label,m.en,...m.variants)||has(e.label)||(d&&has(d.label))||has(f.quote))s.add(f.id)});
+  const q=st.q.trim().toLowerCase();if(!q)return null;
+  return new Set(N.filter(n=>nodeOn(n)&&[n.label,n.en,...n.variants].some(x=>String(x||'').toLowerCase().includes(q))).map(n=>n.id));
+}
+function neighborSet(){
+  if(!st.sel)return null;const s=new Set();
+  if(st.sel.t==='n'){s.add(st.sel.id);VE.forEach(e=>{if(e.s===st.sel.id)s.add(e.t);if(e.t===st.sel.id)s.add(e.s)})}
+  else{const e=E.find(x=>x.id===st.sel.id);s.add(e.s);s.add(e.t)}
   return s;
 }
-function related(sel){
-  if(!sel)return matchSet();const s=new Set();
-  if(sel.t==='f')s.add(sel.id);
-  else fs.forEach(f=>{if((sel.t==='e'&&f.extract===sel.id)||(sel.t==='m'&&f.marker===sel.id)||(sel.t==='d'&&f.model===sel.id))s.add(f.id)});
-  return s;
-}
-function refresh(){
-  const rel=related(state.sel);const vis=fs.filter(visible);
-  const shownMk=new Set(vis.map(f=>f.marker)),shownEx=new Set(vis.map(f=>f.extract)),shownMd=new Set(vis.map(f=>f.model));
-  items.forEach(({f,g,dot,lab})=>{
-    const v=visible(f);g.style.display=dot.style.display=lab.style.display=v?'':'none';
-    const dim=rel&&!rel.has(f.id);const op=dim?.08:1;g.style.opacity=op;dot.style.opacity=op;lab.style.opacity=dim?.15:1;
-    g.querySelectorAll('.elab').forEach(t=>t.style.display=state.names&&(!rel||rel.has(f.id))?'':'none');
+function draw(){
+  gE.innerHTML='';gN.innerHTML='';
+  const ms=matchSet(),nb=neighborSet(),dimN=n=>(ms&&!ms.has(n.id))||(nb&&!nb.has(n.id));
+  VE.forEach(e=>{
+    const a=NID[e.s],b=NID[e.t],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1;
+    const x1=a.x+dx/d*(a.r+2),y1=a.y+dy/d*(a.r+2),x2=b.x-dx/d*(b.r+4),y2=b.y-dy/d*(b.r+4);
+    const on=nb?(st.sel.t==='n'?(e.s===st.sel.id||e.t===st.sel.id):st.sel.id===e.id):true;
+    const op=(ms&&!(ms.has(e.s)||ms.has(e.t)))?.08:on?1:.07;
+    const col=e.kind==='find'?(e.dir==='down'?'#f59e0b':e.dir==='up'?'#60a5fa':'#9ca3af'):'#b6bcc6';
+    const g=el('g',{opacity:op},gE);
+    el('line',{x1,y1,x2,y2,stroke:col,'stroke-width':st.sel&&on&&st.sel.t==='e'?2.5:1.1,'stroke-dasharray':e.kind==='bt'?'3 3':'','marker-end':'url(#ar)'},g);
+    const h=el('line',{x1,y1,x2,y2,stroke:'transparent','stroke-width':8,style:'cursor:pointer'},g);
+    h.addEventListener('click',ev=>{ev.stopPropagation();pick({t:'e',id:e.id})});
+    if(st.names){const mx=(x1+x2)/2,my=(y1+y2)/2;let ang=Math.atan2(y2-y1,x2-x1)*180/Math.PI;if(ang>90)ang-=180;if(ang<-90)ang+=180;
+      const t=el('text',{x:mx,y:my-2,'font-size':7,fill:'#9ca3af','text-anchor':'middle',transform:`rotate(${ang} ${mx} ${my})`},g);t.textContent=e.rel}
   });
-  const live=rel?new Set([...rel].map(id=>fs.find(f=>f.id===id))):null;
-  const dimN=(o,shown,key)=>{const on=shown.has(o.id);o.g.style.display=on?'':'none';
-    o.g.style.opacity=(live&&![...live].some(f=>f[key]===o.id))?.2:1};
-  D.extracts.forEach(e=>dimN(e,shownEx,'extract'));mkList.forEach(m=>dimN(m,shownMk,'marker'));mdList.forEach(m=>dimN(m,shownMd,'model'));
-  renderSide();
+  [...VN,...ISO].forEach(n=>{
+    const T=TY[n.type],g=el('g',{transform:`translate(${n.x},${n.y})`,style:'cursor:pointer',opacity:dimN(n)?.14:1},gN);
+    if(ms&&ms.has(n.id))el('circle',{r:n.r+7,fill:'none',stroke:'#f59e0b','stroke-width':2.5},g);
+    if(st.sel&&st.sel.t==='n'&&st.sel.id===n.id)el('circle',{r:n.r+6,fill:'none',stroke:'#111827','stroke-width':1.5},g);
+    shape(g,T.shape,n.r,T.color);
+    const t=el('text',{y:n.r+11.5,'font-size':n.type==='extract'?12:9.5,'font-weight':n.type==='extract'?700:400,'text-anchor':'middle',fill:'#111827'},g);t.textContent=n.label;
+    g.addEventListener('pointerdown',ev=>startDrag(ev,n));
+    g.addEventListener('click',ev=>{ev.stopPropagation();if(!moved)pick({t:'n',id:n.id})});
+  });
+  let info=ISO.length?`선 없는 점 ${ISO.length}개: ${ISO.map(n=>n.label).join(', ')}`:'';
+  if(ms)info=`일치 ${ms.size}개`+(info?' · '+info:'');
+  $('#iso').textContent=info;
 }
-function chips(){
-  $('#papers').innerHTML='';
-  D.papers.forEach(p=>{const n=D.findings.filter(f=>f.paper===p.id).length;
-    const b=document.createElement('button');b.className='chip'+(state.papers.has(p.id)?'':' off');b.innerHTML=`${p.id} <small>${n}</small>`;b.title=p.short;
-    b.onclick=()=>{state.papers.has(p.id)?state.papers.delete(p.id):state.papers.add(p.id);chips();refresh()};$('#papers').appendChild(b);$('#papers').appendChild(document.createTextNode(' '))});
-  $('#cats').innerHTML='';
-  catOrder.forEach(k=>{const n=D.findings.filter(f=>f.cat===k).length;if(!n)return;
-    const b=document.createElement('button');b.className='chip'+(state.cats.has(k)?'':' off');
-    b.innerHTML=`<span class="dot" style="background:${D.cats[k].color}"></span>${D.cats[k].label} <small>${n}</small>`;
-    b.onclick=()=>{state.cats.has(k)?state.cats.delete(k):state.cats.add(k);chips();refresh()};$('#cats').appendChild(b);$('#cats').appendChild(document.createTextNode(' '))});
-}
-function select(s){state.sel=s;refresh()}
-svg.addEventListener('click',()=>select(null));
-$('#q').oninput=e=>{state.q=e.target.value;state.sel=null;refresh()};
-$('#names').onchange=e=>{state.names=e.target.checked;refresh()};
 
 /* ---------- 오른쪽 패널 ---------- */
-const esc=s=>String(s??'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
-function fRow(f){return `<div class="row" data-f="${f.id}"><b>${f.paper}</b> ${esc(EX[f.extract].label.split(' · ')[0])} → <b>${SYM[f.dir]}</b> ${esc(MK[f.marker].label)} <span class="mini">${esc(f.level)}${f.model?' · '+esc(MD[f.model].label):''}</span></div>`}
-function renderSide(){
-  const s=state.sel,side=$('#side');
-  if(!s&&state.q.trim()){const r=related(null);const l=fs.filter(f=>r.has(f.id)&&visible(f));
-    side.innerHTML=`<h4>검색 결과</h4><h2>“${esc(state.q)}” ${l.length}건</h2>`+(l.length?l.map(fRow).join(''):'<p>일치하는 이름이 없습니다. 영문명·약어로도 찾아 보세요.</p>');
-    side.querySelectorAll('[data-f]').forEach(r=>r.onclick=()=>select({t:'f',id:r.dataset.f}));return}
-  if(!s){side.innerHTML=`<h4>읽는 법</h4><h2>점이나 선을 눌러 보세요</h2>
-   <p>왼쪽부터: 식물 추출물 → <b>발견</b> → 마커·성분 → 시험계(세포·동물). 발견 하나는 한 문장의 근거에서 나온 '추출물이 이 시험계에서 이 마커를 이렇게 바꿨다'는 사실입니다.</p>
-   <p>색은 효과 유형입니다. 선 이름은 <b>화살표 방향 + 측정 수준</b>(mRNA·인산화 단백질 등)입니다. <span class="dash"></span> 점선·빈 점은 PDF와 대조가 끝나지 않은 발견입니다. 지금은 없습니다.</p>
-   <p>마커를 누르면 <b>두 논문이 같은 마커를 어떻게 보고했는지</b> 나란히 볼 수 있습니다. 논문마다 표기가 다른 이름(Akt/AKT, MuRF1/MuRF-1)은 <b>시소러스.csv</b>에서 하나로 묶었습니다.</p>
-   <h4>논문</h4>${D.papers.map(p=>`<p><b>${p.id}</b> ${esc(p.title)}<br><span class="mini">${esc(p.journal)}</span></p>`).join('')}`;return}
-  let h='';
-  if(s.t==='f'){const f=fs.find(x=>x.id===s.id),e=EX[f.extract],m=MK[f.marker],md=f.model?MD[f.model]:null,c=D.conds[f.cond]||{};
-    h=`<h4>발견 ${f.id}</h4><h2>${esc(e.label.split(' · ')[0])} → ${esc(m.label)} ${SYM[f.dir]}</h2>
-    <p><span class="tag ${f.ok?'ok':'warn'}">${f.ok?'원문 대조 완료':'확인 필요'}</span><span class="tag" style="background:${D.cats[f.cat].color}">${D.cats[f.cat].label}</span></p>
-    <table class="kv"><tr><td>논문</td><td>${f.paper} · ${esc(PP[f.paper].journal)}</td></tr><tr><td>추출물</td><td>${esc(e.label)}</td></tr>
-    <tr><td>시험계</td><td>${md?esc(md.label):'—'}</td></tr>${c.inducer?`<tr><td>유도</td><td>${esc(c.inducer)}</td></tr><tr><td>처리</td><td>${esc(c.treat)}</td></tr>`:''}
-    <tr><td>마커</td><td>${esc(m.label)} <span class="mini">${esc(m.en)}</span></td></tr><tr><td>결과</td><td>${SYM[f.dir]} ${DIRTXT[f.dir]} (${esc(f.level)})</td></tr><tr><td>쪽</td><td>PDF p.${f.page}</td></tr></table>
-    <h4 style="margin-top:14px">근거(원문)</h4><blockquote>${esc(f.quote)}</blockquote>
-    <p class="mini">같은 마커의 다른 발견은 마커를 눌러 보세요.</p>`;}
-  else if(s.t==='m'){const m=MK[s.id],l=fs.filter(f=>f.marker===m.id);
-    const per=D.papers.map(p=>{const x=l.filter(f=>f.paper===p.id);return `<tr><td>${p.id}</td><td>${x.length?[...new Set(x.map(f=>SYM[f.dir]+' '+f.level))].join(', '):'<span class="mini">측정 없음</span>'}</td></tr>`}).join('');
-    h=`<h4>마커</h4><h2>${esc(m.label)}</h2><p><span class="tag" style="background:${D.cats[m.cat].color}">${D.cats[m.cat].label}</span></p>
-    <table class="kv"><tr><td>영문</td><td>${esc(m.en)}</td></tr>${m.bt?`<tr><td>상위어</td><td>${esc(m.bt)}</td></tr>`:''}<tr><td>표기 변형</td><td>${esc(m.variants.join(' · '))}</td></tr>${m.note?`<tr><td>비고</td><td>${esc(m.note)}</td></tr>`:''}</table>
-    <h4 style="margin-top:14px">논문별 결과</h4><table class="kv">${per}</table><h4 style="margin-top:14px">발견 ${l.length}건</h4>${l.map(fRow).join('')}`;}
-  else if(s.t==='e'){const e=EX[s.id],l=fs.filter(f=>f.extract===e.id);
-    const by={};l.forEach(f=>{by[f.cat]=(by[f.cat]||0)+1});
-    h=`<h4>추출물</h4><h2>${esc(e.label)}</h2><p class="mini">${e.paper} · ${esc(PP[e.paper].journal)}</p><p>발견 ${l.length}건</p>
-    <table class="kv">${Object.entries(by).map(([k,n])=>`<tr><td><span class="dot" style="background:${D.cats[k].color}"></span></td><td>${D.cats[k].label} ${n}건</td></tr>`).join('')}</table><h4 style="margin-top:14px">발견</h4>${l.map(fRow).join('')}`;}
-  else{const m=MD[s.id],l=fs.filter(f=>f.model===m.id);
-    h=`<h4>시험계</h4><h2>${esc(m.label)}</h2><p>발견 ${l.length}건 (${[...new Set(l.map(f=>f.paper))].join(', ')})</p>${l.map(fRow).join('')}`;}
-  side.innerHTML=h;
-  side.querySelectorAll('[data-f]').forEach(r=>r.onclick=()=>select({t:'f',id:r.dataset.f}));
+function hl(text,words){
+  const ws=[...new Set(words.filter(w=>w&&w.length>1))].sort((a,b)=>b.length-a.length);
+  if(!ws.length)return esc(text);
+  const re=new RegExp('('+ws.map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')','gi');
+  return esc(text).replace(new RegExp('('+ws.map(w=>esc(w).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')','gi'),'<mark>$1</mark>');
 }
+const link=id=>`<a class="n" data-n="${id}">${esc(NID[id].label)}</a>`;
+function evHtml(e,words){
+  return e.ev.map(v=>v.quote?`<div class="ev"><div class="m">${esc(v.pl)} · PDF p.${v.page} · ${esc([v.model,v.level].filter(Boolean).join(' · '))} ${v.ok?'':'<span class="warn">확인 필요</span>'}</div><blockquote>${hl(v.quote,words)}</blockquote></div>`
+    :v.text?`<div class="ev"><div class="m">${esc(v.pl||'')} ${esc(v.text)}</div></div>`:'').join('');
+}
+function relRow(e,from,open){
+  const mk=NID[e.kind==='find'?e.t:(from?e.t:e.s)],words=[mk.label,...mk.variants];
+  const ps=[...new Set(e.ev.map(v=>v.pl).filter(Boolean))].join('·');
+  return `<details class="rel" ${open?'open':''}><summary>${from?'':link(e.s)+' '}<b>${esc(e.rel)}</b> → ${link(e.t)} <span class="mini">${ps?ps+' · ':''}${e.ev.length?e.ev.length+'건':''}</span></summary>${evHtml(e,words)}</details>`;
+}
+function renderSide(){
+  const s=st.sel,side=$('#side');
+  if(!s){side.innerHTML=`<div class="tags"><span class="tag">읽는 법</span></div><h2>점이나 선을 눌러 보세요</h2>
+   <p>점의 <b>모양과 색</b>은 종류입니다(위 체크박스). 선 위의 글자는 관계 이름이고 화살표는 방향입니다. <b>파랑 선 = 증가·회복, 주황 선 = 감소·억제</b>입니다.</p>
+   <p>점을 누르면 그 점에서 나가고 들어오는 관계와 <b>원문 근거 문장·쪽</b>이 나옵니다. 마커가 여러 추출물에 함께 이어져 있으면 여러 논문이 같은 것을 측정한 것입니다.</p>
+   <p>점은 끌어서 옮기고, 휠로 확대·축소합니다. 이름 찾기는 영문·약어·표기 변형도 찾습니다(예: <b>MAFbx</b> → atrogin-1).</p>
+   <h3>논문</h3>${D.papers.map(p=>`<p><b>${p.label}</b> ${esc(p.title)}<br><span class="mini">${esc(p.journal)}</span></p>`).join('')}`;wire();return}
+  if(s.t==='n'){
+    const n=NID[s.id],T=TY[n.type],out=VE.filter(e=>e.s===n.id),inn=VE.filter(e=>e.t===n.id);
+    const kids=N.filter(x=>x.bt===n.id),papers=[...new Set(E.filter(e=>(e.s===n.id||e.t===n.id)).flatMap(e=>e.ev.map(v=>v.pl)).filter(Boolean))].sort();
+    side.innerHTML=`<div class="tags"><span class="tag" style="border-color:${T.color};color:${T.color}">${GLYPH[T.shape]} ${T.label}</span>${n.kind==='문헌'?'':'<span class="tag">대표어</span>'}</div>
+    <h2>${esc(n.label)}</h2><div class="mini">${esc(n.en)}${papers.length?' · '+papers.join('·')+' 보고':''}</div>
+    ${n.note?`<p>${esc(n.note)}</p>`:''}
+    ${n.kind==='문헌'?'':`<h3>용어</h3><table class="kv"><tr><td>같은 말</td><td>${n.variants.length?esc(n.variants.join(' · ')):'—'}</td></tr>
+    <tr><td>넓은 말</td><td>${n.bt?link(n.bt):'—'}</td></tr><tr><td>좁은 말</td><td>${kids.length?kids.map(k=>link(k.id)).join(' · '):'—'}</td></tr>
+    <tr><td>관련어</td><td>${n.rt.length?n.rt.map(link).join(' · '):'—'}</td></tr></table>`}
+    <h3>이 점에서 나가는 관계</h3>${out.length?out.map(e=>relRow(e,true,out.length<=6)).join(''):'<span class="mini">없음</span>'}
+    <h3>이 점으로 들어오는 관계</h3>${inn.length?inn.map(e=>relRow(e,false,inn.length<=6)).join(''):'<span class="mini">없음</span>'}`;
+  }else{
+    const e=E.find(x=>x.id===s.id),b=NID[e.t];
+    side.innerHTML=`<div class="tags"><span class="tag">관계</span><span class="tag">${e.kind==='find'?'발견':e.kind==='bt'?'넓은 말':'구조'}</span></div>
+    <h2>${link(e.s)} <span style="font-weight:400">→ ${esc(e.rel)} →</span> ${link(e.t)}</h2>${evHtml(e,[b.label,...b.variants])}`;
+  }
+  wire();
+}
+function wire(){document.querySelectorAll('#side a.n').forEach(a=>a.onclick=()=>{const n=NID[a.dataset.n];if(!st.types.has(n.type)){st.types.add(n.type);buildTypes();refresh(1)}pick({t:'n',id:n.id})})}
+function pick(s){st.sel=s;draw();renderSide()}
 
-/* ---------- 이동·확대 ---------- */
-let V={x:0,y:0,k:1};
+/* ---------- 필터 UI ---------- */
+function buildTypes(){
+  $('#types').innerHTML='';
+  D.types.forEach(t=>{const l=document.createElement('label');l.className='ck';
+    l.innerHTML=`<input type="checkbox" ${st.types.has(t.id)?'checked':''}><i style="color:${t.color}">${GLYPH[t.shape]}</i>${t.label}`;
+    l.querySelector('input').onchange=e=>{e.target.checked?st.types.add(t.id):st.types.delete(t.id);st.sel=null;refresh(1)};$('#types').appendChild(l)});
+  $('#papers').innerHTML='';
+  D.papers.forEach(p=>{const n=E.reduce((c,e)=>c+e.ev.filter(v=>v.paper===p.id&&v.quote).length,0);
+    const b=document.createElement('button');b.className='chip'+(st.papers.has(p.id)?'':' off');b.innerHTML=`${p.label}<small>${n}</small>`;b.title=p.title;
+    b.onclick=()=>{st.papers.has(p.id)?st.papers.delete(p.id):st.papers.add(p.id);st.sel=null;buildTypes();refresh(1)};$('#papers').appendChild(b);$('#papers').appendChild(document.createTextNode(' '))});
+}
+function refresh(mode){compute();if(mode)simulate(mode===2?420:260);placeIso();draw();renderSide();if(mode)fit()}
+$('#find').onchange=e=>{st.find=e.target.checked;st.sel=null;refresh(1)};
+$('#names').onchange=e=>{st.names=e.target.checked;draw()};
+$('#q').oninput=e=>{st.q=e.target.value;draw()};
+$('#q').onkeydown=e=>{if(e.key==='Enter'){const ms=matchSet();if(ms&&ms.size)pick({t:'n',id:[...ms][0]})}};
+svg.addEventListener('click',()=>{if(!moved){st.sel=null;draw();renderSide()}});
+
+/* ---------- 이동·확대·끌기 ---------- */
+let V={x:0,y:0,k:1},moved=false;
 const apply=()=>vp.setAttribute('transform',`translate(${V.x},${V.y}) scale(${V.k})`);
-function fit(){const r=svg.getBoundingClientRect(),bx=[-460,0,X.md+300,H];
-  const k=Math.min(r.width/(bx[2]-bx[0]),r.height/(bx[3]-bx[1]));V={k,x:-bx[0]*k+(r.width-(bx[2]-bx[0])*k)/2,y:-bx[1]*k+(r.height-(bx[3]-bx[1])*k)/2};apply()}
-svg.addEventListener('wheel',e=>{e.preventDefault();const r=svg.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top,f=e.deltaY<0?1.15:1/1.15;
-  const nk=Math.max(.15,Math.min(8,V.k*f));V.x=mx-(mx-V.x)*nk/V.k;V.y=my-(my-V.y)*nk/V.k;V.k=nk;apply()},{passive:false});
-let dr=null;
-svg.addEventListener('pointerdown',e=>{dr={x:e.clientX,y:e.clientY,vx:V.x,vy:V.y,m:false}});
-window.addEventListener('pointermove',e=>{if(!dr)return;const dx=e.clientX-dr.x,dy=e.clientY-dr.y;if(Math.abs(dx)+Math.abs(dy)>3){dr.m=true;svg.classList.add('drag')}
-  if(dr.m){V.x=dr.vx+dx;V.y=dr.vy+dy;apply()}});
-window.addEventListener('pointerup',()=>{svg.classList.remove('drag');setTimeout(()=>dr=null,0)});
-svg.addEventListener('click',e=>{if(dr&&dr.m)e.stopPropagation()},true);
-$('#fit').onclick=fit;$('#reset').onclick=()=>{state.papers=new Set(D.papers.map(p=>p.id));state.cats=new Set(catOrder);state.sel=null;state.q='';$('#q').value='';chips();refresh();fit()};
+function fit(){
+  const all=[...VN,...ISO];if(!all.length)return;
+  const r=svg.getBoundingClientRect(),x0=Math.min(...all.map(n=>n.x))-60,x1=Math.max(...all.map(n=>n.x))+60,y0=Math.min(...all.map(n=>n.y))-40,y1=Math.max(...all.map(n=>n.y))+50;
+  const k=Math.min(r.width/(x1-x0),r.height/(y1-y0),2.2);V={k,x:(r.width-(x1-x0)*k)/2-x0*k,y:(r.height-(y1-y0)*k)/2-y0*k};apply();
+}
+$('#fit').onclick=()=>{st.sel=null;st.q='';$('#q').value='';refresh(0);fit();renderSide()};
+svg.addEventListener('wheel',e=>{e.preventDefault();const r=svg.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top,f=e.deltaY<0?1.15:1/1.15,nk=Math.max(.2,Math.min(6,V.k*f));
+  V.x=mx-(mx-V.x)*nk/V.k;V.y=my-(my-V.y)*nk/V.k;V.k=nk;apply()},{passive:false});
+let drag=null;
+function startDrag(ev,n){ev.stopPropagation();moved=false;drag={n,x:ev.clientX,y:ev.clientY,nx:n.x,ny:n.y}}
+svg.addEventListener('pointerdown',e=>{if(!drag){moved=false;drag={bg:1,x:e.clientX,y:e.clientY,vx:V.x,vy:V.y}}});
+window.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>4)moved=true;if(!moved)return;
+  if(drag.bg){V.x=drag.vx+dx;V.y=drag.vy+dy;apply()}else{drag.n.x=drag.nx+dx/V.k;drag.n.y=drag.ny+dy/V.k;draw()}});
+window.addEventListener('pointerup',()=>{drag=null;setTimeout(()=>moved=false,0)});
 window.addEventListener('resize',fit);
-chips();refresh();fit();
+buildTypes();refresh(2);
 </script></body></html>

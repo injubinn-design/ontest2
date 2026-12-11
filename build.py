@@ -4,14 +4,17 @@
 import csv, json, re, sqlite3, datetime, pathlib, sys
 import pymupdf
 from data import *
+for _x in T:
+    _x['note'] = _x['note'].replace('P01','논문1').replace('P02','논문2').replace('P03','논문3')
 
 HERE = pathlib.Path(__file__).parent
 RAW = HERE.parent / "llm-wiki" / "raw"
 TODAY = "2026-12-11"
+PL = {"P01": "논문1", "P02": "논문2", "P03": "논문3"}
 
 # ---------- 1. 원문 대조 ----------
 def norm_pages(pdf):
-    d = pymupdf.open(RAW / pdf)
+    d = pymupdf.open(next(RAW.glob(pdf)) if "*" in pdf else RAW / pdf)
     return [d[i].get_text().replace("­\n", "").replace("­", "") for i in range(d.page_count)]
 
 pages = {pid: norm_pages(p["pdf"]) for pid, p in PAPERS.items()}
@@ -63,7 +66,7 @@ def wcsv(name, header, rows):
 
 DIR = {"up": "↑", "down": "↓", "ns": "＝"}
 wcsv("발견.csv", ["발견ID", "문헌", "조건ID", "추출물", "시험계", "마커ID", "마커", "방향", "수준", "쪽", "원문대조", "근거(원문)", "비고"],
-     [(x["id"], x["paper"], x["cond"], next(e[1] for e in EXTRACTS if e[0] == x["ext"]),
+     [(x["id"], PL[x["paper"]], x["cond"], next(e[1] for e in EXTRACTS if e[0] == x["ext"]),
        next(s[1] for s in SYSTEMS if s[0] == x["sys"]), x["term"], term[x["term"]]["ko"],
        DIR[x["dir"]], x["level"], x["page"], "완료" if x["verified"] else "확인필요", x["quote"], x["note"]) for x in F])
 children = {}
@@ -78,7 +81,7 @@ for tid, v, a in variant_rows:
     vmap.setdefault(tid, []).append((v, a))
 def lab(i): return f"{term[i]['ko']}({i})"
 wcsv("시소러스.csv", ["용어ID", "분류", "대표어(한)", "대표어(영)", "변형·동의어(원문 출현 문헌)", "상위어(BT)", "하위어(NT)", "관련어(RT)", "효과분류", "비고"],
-     [(x["id"], x["kind"], x["ko"], x["en"], " | ".join(f"{v}[{a}]" for v, a in vmap.get(x["id"], [])),
+     [(x["id"], x["kind"], x["ko"], x["en"], " | ".join(f"{v}[{a.replace('P01','논문1').replace('P02','논문2').replace('P03','논문3')}]" for v, a in vmap.get(x["id"], [])),
        lab(x["bt"]) if x["bt"] else "", " | ".join(lab(c) for c in children.get(x["id"], [])),
        " | ".join(lab(c) for c in sorted(rtmap.get(x["id"], []))), CATS[x["cat"]][0] if x["cat"] else "", x["note"]) for x in T])
 
@@ -148,14 +151,14 @@ db.executemany("INSERT INTO finding VALUES (?,?,?,?,?,?,?,?,?)", [(x["id"], x["p
 db.commit()
 fk = db.execute("PRAGMA foreign_key_check").fetchall()
 print("외래키 위반:", fk)
-q_both = db.execute("""
- SELECT t.ko, GROUP_CONCAT(DISTINCT f.paper_id || CASE f.direction WHEN 'up' THEN '↑' WHEN 'down' THEN '↓' ELSE '＝' END)
- FROM finding f JOIN term t ON t.term_id=f.term_id
- GROUP BY t.term_id HAVING COUNT(DISTINCT f.paper_id)=2 ORDER BY t.term_id""").fetchall()
-only1 = db.execute("""SELECT t.ko FROM finding f JOIN term t USING(term_id) GROUP BY t.term_id HAVING COUNT(DISTINCT f.paper_id)=1 AND MIN(f.paper_id)='P01'""").fetchall()
-only2 = db.execute("""SELECT t.ko FROM finding f JOIN term t USING(term_id) GROUP BY t.term_id HAVING COUNT(DISTINCT f.paper_id)=1 AND MIN(f.paper_id)='P02'""").fetchall()
-print("두 논문 모두 측정:", len(q_both), q_both)
-print("P01만:", [r[0] for r in only1]); print("P02만:", [r[0] for r in only2])
+from collections import defaultdict
+tp = defaultdict(lambda: defaultdict(set))
+for x in F: tp[x["term"]][x["paper"]].add(DIR[x["dir"]])
+q_both = [(term[k]["ko"], ",".join(f"{PL[p]}{''.join(sorted(v))}" for p, v in sorted(d.items()))) for k, d in tp.items() if len(d) >= 2]
+solo = {p: [term[k]["ko"] for k, d in tp.items() if list(d) == [p]] for p in PAPERS}
+only1, only2 = [(n,) for n in solo["P01"]], [(n,) for n in solo["P02"]]
+print("둘 이상 논문이 측정:", len(q_both), q_both)
+for p in PAPERS: print(PL[p], "만:", solo[p])
 db.close()
 
 # ---------- 4. ERD (SVG) ----------
@@ -233,7 +236,7 @@ erd = f"""<!doctype html><html lang="ko"><meta charset="utf-8"><title>ERD — �
 <style>body{{margin:0;font-family:'Malgun Gothic',system-ui,sans-serif;color:#0f172a;background:#fff}}
 header{{padding:18px 28px;border-bottom:1px solid #e5e7eb}}h1{{margin:0;font-size:22px}}p{{margin:6px 0 0;color:#475569;font-size:14px}}
 .w{{overflow:auto;padding:10px}}.note{{padding:0 28px 22px;color:#475569;font-size:13px;line-height:1.7}}code{{background:#f1f5f9;padding:1px 5px;border-radius:4px}}</style>
-<header><h1>ERD — 논문 2편(P01–P02)에서 뽑은 근위축 온톨로지</h1>
+<header><h1>ERD — 논문 3편(논문1·2·3)에서 뽑은 근위축 온톨로지</h1>
 <p>표 11개. <b>finding</b>(발견)이 중심이고, 모든 발견은 조건(<code>condition</code>)·용어(<code>term</code>)·논문(<code>paper</code>)에 연결됩니다. 생성 {TODAY}.</p></header>
 <div class="w"><svg xmlns="http://www.w3.org/2000/svg" width="1290" height="910" viewBox="0 0 1290 910" font-family="Malgun Gothic, system-ui, sans-serif">
 {''.join(svg)}{lx}</svg></div>
@@ -243,32 +246,65 @@ header{{padding:18px 28px;border-bottom:1px solid #e5e7eb}}h1{{margin:0;font-siz
 <code>finding.quote</code>는 원문 문장이고 <code>verified</code>=1은 PDF 해당 쪽에서 문장을 기계로 찾아 확인했다는 뜻입니다. 실제 DDL은 <code>schema.sql</code>, 데이터가 든 DB는 <code>온톨로지.sqlite</code>.</div></html>"""
 (HERE / "erd.html").write_text(erd, encoding="utf-8")
 
-# ---------- 5. graph.html ----------
+# ---------- 5. graph.html (힘 기반 네트워크) ----------
 cat_of = lambda tid: term[tid]["cat"] or "cmp"
-ext_rows = {e[0]: e for e in EXTRACTS}
-sys_rows = {s[0]: s for s in SYSTEMS}
-gdata = dict(
-    date=TODAY, cats={k: dict(label=v[0], color=v[1]) for k, v in CATS.items()},
-    papers=[dict(id=k, short=v["short"], title=v["title"], journal=v["journal"]) for k, v in PAPERS.items()],
-    extracts=[dict(id=e[0], label=f"{e[1]} · {e[2]}", paper=e[9]) for e in EXTRACTS],
-    models=[dict(id=s[0], label=s[1]) for s in SYSTEMS],
-    markers=[dict(id=x["id"], label=x["ko"], en=x["en"], cat=cat_of(x["id"]), variants=[v for v, _ in vmap.get(x["id"], [])], note=x["note"],
-                  bt=term[x["bt"]]["ko"] if x["bt"] else "") for x in T if x["kind"] == "마커" or x["kind"] == "성분"],
-    findings=[dict(id=x["id"], paper=x["paper"], extract=x["ext"], model=x["sys"], marker=x["term"], dir=x["dir"], level=x["level"],
-                   quote=x["quote"], page=x["page"], ok=x["verified"], cond=x["cond"], cat=cat_of(x["term"])) for x in F],
-    conds={c[0]: dict(inducer=c[4], treat=c[5], note=c[6]) for c in CONDITIONS},
-)
-# 성분(acteoside)은 발견이 아니라 extract_compound 사실이므로 그래프에도 '발견'으로 추가
-ec = EXTRACT_COMPOUND[0]
-gdata["findings"].append(dict(id="F%03d" % (len(F) + 1), paper="P02", extract="E2", model=None, marker="T74", dir="info", level="함량 5.35 % (w/w)",
-                              quote="The HPLC analysis determined acteoside to be the major component, with a concentration of 5.35 % (w/w) in OFWE",
-                              page=3, ok=1, cond="", cat="cmp"))
-q = strip(gdata["findings"][-1]["quote"]); assert q in pages_s["P02"][2], "acteoside quote"
+sysname = {s_[0]: s_[1] for s_ in SYSTEMS}
+EXT_T = {"E1": "T71", "E2": "T73", "E3": "T75"}; SYS_T = {"S1": "T82", "S2": "T83", "S3": "T84", "S4": "T85"}
+CMP_T = {"CP1": "T74", "CP2": "T77"}
+TYPES = [("plant", "원료", "square", "#1d4ed8", 1), ("extract", "추출물", "star", "#1e3a8a", 1), ("compound", "성분", "diamond", "#0d9488", 1),
+         ("system", "시험계", "circle", "#60a5fa", 1), ("inducer", "유도제", "hex", "#ea580c", 1),
+         ("mk_syn", "합성·분화", "tri", "#3b82f6", 1), ("mk_deg", "분해", "tri", "#ea580c", 1), ("mk_aox", "항산화·염증", "tri", "#16a34a", 1),
+         ("mk_phe", "근육 표현형", "tri", "#9333ea", 1), ("group", "분류(넓은 말)", "circle", "#9ca3af", 0), ("doc", "논문", "circle", "#374151", 0)]
+def ntype(x):
+    k = x["kind"]
+    if k == "마커": return "mk_" + x["cat"]
+    return {"성분": "compound", "원료": "plant", "추출물": "extract", "유도제": "inducer", "시험계": "system"}.get(k, "group")
+nodes = []
+for x in T:
+    nodes.append(dict(id=x["id"], label=x["ko"], en=x["en"], type=ntype(x), variants=[v for v, _ in vmap.get(x["id"], [])], note=x["note"],
+                      bt=x["bt"] or "", rt=sorted(rtmap.get(x["id"], [])), kind=x["kind"]))
+for k, v in PAPERS.items():
+    nodes.append(dict(id="D" + k[-1], label=PL[k], en=v["journal"], type="doc", variants=[], note=v["title"], bt="", rt=[], kind="문헌"))
+edges = []
+def edge(s_, t_, rel, kind, ev, dir_=""):
+    edges.append(dict(id=f"L{len(edges)+1:03d}", s=s_, t=t_, rel=rel, kind=kind, dir=dir_, ev=ev))
+RELNAME = {"up": "↑ 증가·회복", "down": "↓ 감소·억제", "ns": "＝ 변화 없음"}
+groups = {}
+for x in F:
+    groups.setdefault((EXT_T[x["ext"]], x["term"], x["dir"]), []).append(x)
+for (e_, m_, d_), xs in groups.items():
+    edge(e_, m_, RELNAME[d_], "find", [dict(paper=x["paper"], pl=PL[x["paper"]], model=sysname[x["sys"]], level=x["level"], quote=x["quote"], page=x["page"], ok=x["verified"], fid=x["id"]) for x in xs], d_)
+for ec_ in EXTRACT_COMPOUND:
+    qq = ec_[6]; assert strip(qq) in pages_s[ec_[4]][ec_[5] - 1], ("성분 인용 불일치", qq)
+    edge(EXT_T[ec_[0]], CMP_T[ec_[1]], f"함유 {ec_[2]:g} {ec_[3].split(' ')[0]}", "find",
+         [dict(paper=ec_[4], pl=PL[ec_[4]], model="", level=f"{ec_[2]:g} {ec_[3]}", quote=qq, page=ec_[5], ok=1, fid="")], "info")
+for x in T:
+    if not x["bt"]: continue
+    if x["kind"] == "추출물": edge(x["id"], x["bt"], "원료는", "struct", [dict(text="추출 원료")])
+    elif x["kind"] == "성분": pass
+    else: edge(x["id"], x["bt"], "넓은 말", "bt", [])
+seen = set()
+for c in CONDITIONS:
+    k1 = (EXT_T[c[2]], SYS_T[c[3]])
+    if k1 not in seen:
+        seen.add(k1); edge(k1[0], k1[1], "적용 대상", "struct", [dict(paper=c[1], pl=PL[c[1]], text=f"처리: {c[5]} · {c[6]}")])
+    k2 = ("T80", SYS_T[c[3]])
+    if k2 not in seen:
+        seen.add(k2); edge("T80", k2[1], "위축 유도", "struct", [dict(paper=c[1], pl=PL[c[1]], text=f"{c[4]}")])
+    else:
+        next(e for e in edges if (e["s"], e["t"]) == k2)["ev"].append(dict(paper=c[1], pl=PL[c[1]], text=f"{c[4]}"))
+for k, v in PAPERS.items():
+    edge("D" + k[-1], EXT_T[v["extract"]], "연구함", "doc", [dict(paper=k, pl=PL[k], text=v["journal"])])
+gdata = dict(date=TODAY, types=[dict(id=a, label=b, shape=c, color=d, on=bool(e)) for a, b, c, d, e in TYPES],
+             papers=[dict(id=k, label=PL[k], short=v["short"], title=v["title"], journal=v["journal"]) for k, v in PAPERS.items()],
+             nodes=nodes, edges=edges, nF=len(F) + len(EXTRACT_COMPOUND),
+             src=" · ".join(f"{PL[k]} {v['journal'].split(' (')[0]}" for k, v in PAPERS.items()))
 tpl = (HERE / "graph_template.html").read_text(encoding="utf-8")
 (HERE / "graph.html").write_text(tpl.replace("/*__DATA__*/null", json.dumps(gdata, ensure_ascii=False)), encoding="utf-8")
+print("graph nodes", len(nodes), "edges", len(edges))
 
 # ---------- 6. 요약(README 용 숫자) ----------
-stats = dict(nF=len(F) + 1, nV=sum(x["verified"] for x in F) + 1, nT=len(T), nVar=len(variant_rows), nUn=len(unatt),
+stats = dict(nF=len(F) + len(EXTRACT_COMPOUND), nV=sum(x["verified"] for x in F) + len(EXTRACT_COMPOUND), nT=len(T), nVar=len(variant_rows), nUn=len(unatt),
              both=q_both, only1=[r[0] for r in only1], only2=[r[0] for r in only2], fk=len(fk), nbad=len(bad))
 (HERE / "_stats.json").write_text(json.dumps(stats, ensure_ascii=False, indent=1), encoding="utf-8")
 print(json.dumps({k: v for k, v in stats.items() if k not in ("both", "only1", "only2")}, ensure_ascii=False))
@@ -297,7 +333,7 @@ h1{{margin:0;font-size:22px}}p{{margin:6px 0 0;color:#475569;font-size:14px}}mai
 .c{{font-size:11px;color:#fff;border-radius:999px;padding:1px 8px;margin-left:4px}}.id{{font-size:11px;color:#94a3b8;margin-left:6px}}
 .d{{font-size:13px;color:#334155;margin-top:2px}}.n{{color:#64748b}}sup{{color:#2563eb;font-size:10px;margin-left:1px}}</style>
 <header><h1>시소러스 — 같은 것을 부르는 여러 이름을 하나로</h1>
-<p>용어 {len(T)}개 · 표기 변형 {len(variant_rows)}개. 들여쓰기는 상위어→하위어(BT/NT). 표기 뒤 작은 숫자는 그 표기가 원문에 나온 논문(1=P01 부추, 2=P02 금목서)입니다. 생성 {TODAY}.</p></header>
+<p>용어 {len(T)}개 · 표기 변형 {len(variant_rows)}개. 들여쓰기는 상위어→하위어(BT/NT). 표기 뒤 작은 숫자는 그 표기가 원문에 나온 논문(1=논문1 부추, 2=논문2 금목서, 3=논문3 파디나)입니다. 생성 {TODAY}.</p></header>
 <div style="padding:12px 28px 0"><input id="q" type="search" placeholder="이름 찾기 (대표어·영문·약어·표기 변형)" style="padding:8px 14px;border:1px solid #d1d5db;border-radius:8px;font:inherit;font-size:15px;width:360px"> <span id="n" style="color:#64748b;font-size:14px"></span></div>
 <main>{''.join(tree(r) for r in roots)}</main>
 <script>const rows=[...document.querySelectorAll('.t')];const q=document.getElementById('q');
@@ -307,7 +343,7 @@ print("thesaurus.html", len(th))
 
 # ---------- 8. list.html (목록 탭) ----------
 rows = "".join(
-    f'<tr data-p="{x["paper"]}" data-c="{x["cat"] if "cat" in x else cat_of(x["term"])}"><td>{x["id"]}</td><td>{x["paper"]}</td>'
+    f'<tr data-p="{x["paper"]}" data-c="{cat_of(x["term"])}"><td>{x["id"]}</td><td>{PL[x["paper"]]}</td>'
     f'<td>{_h.escape(next(e[1] for e in EXTRACTS if e[0]==x["ext"]))}</td><td>{_h.escape(next(s[1] for s in SYSTEMS if s[0]==x["sys"]))}</td>'
     f'<td><b>{_h.escape(term[x["term"]]["ko"])}</b></td><td class="d">{DIR[x["dir"]]}</td><td>{_h.escape(x["level"])}</td><td>p.{x["page"]}</td>'
     f'<td class="q">{_h.escape(x["quote"])}</td></tr>' for x in F)
@@ -319,9 +355,9 @@ td{{padding:7px 10px;border-bottom:1px solid #f1f5f9;vertical-align:top}}td.d{{f
 <div class="top"><input id="q" placeholder="마커·추출물·문장 검색"><span id="bp"></span><span id="n" style="color:#64748b;font-size:14px"></span></div>
 <table><thead><tr><th>ID</th><th>논문</th><th>추출물</th><th>시험계</th><th>마커</th><th>방향</th><th>수준</th><th>쪽</th><th>근거(원문)</th></tr></thead><tbody>{rows}</tbody></table>
 <script>
-const on=new Set(['P01','P02']),tr=[...document.querySelectorAll('tbody tr')],q=document.getElementById('q');
+const on=new Set(['P01','P02','P03']),tr=[...document.querySelectorAll('tbody tr')],q=document.getElementById('q');
 function run(){{const s=q.value.trim().toLowerCase();let n=0;tr.forEach(r=>{{const ok=on.has(r.dataset.p)&&(!s||r.textContent.toLowerCase().includes(s));r.style.display=ok?'':'none';n+=ok}});document.getElementById('n').textContent=n+'건'}}
-['P01','P02'].forEach(p=>{{const b=document.createElement('button');b.textContent=p;b.onclick=()=>{{on.has(p)?on.delete(p):on.add(p);b.classList.toggle('off');run()}};document.getElementById('bp').appendChild(b)}});
+[['P01','논문1'],['P02','논문2'],['P03','논문3']].forEach(([p,l])=>{{const b=document.createElement('button');b.textContent=l;b.onclick=()=>{{on.has(p)?on.delete(p):on.add(p);b.classList.toggle('off');run()}};document.getElementById('bp').appendChild(b)}});
 q.oninput=run;run();</script></html>"""
 (HERE / "list.html").write_text(lh, encoding="utf-8")
 print("list.html", len(F), "rows")

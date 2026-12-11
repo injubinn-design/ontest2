@@ -10,27 +10,34 @@ PAPERS = {
                 journal="Journal of Functional Foods 125 (2025) 106694", year=2025, doi="10.1016/j.jff.2025.106694",
                 pdf="Fragrant olive (Osmanthus fragrans Lour.) flower extract attenuates.pdf",
                 short="금목서 OFWE", extract="E2"),
+    "P03": dict(title="Pro-myogenic and anti-atrophic effects of Padina arborescens extract through Akt/mTOR signaling in dexamethasone-induced C2C12 cells and zebrafish model",
+                journal="In Vitro Cell. Dev. Biol.–Animal 62 (2026) 801–814", year=2026, doi="10.1007/s11626-026-01181-z",
+                pdf="*Padina arborescens*", short="파디나 PAE", extract="E3"),
 }
 
 PLANTS = [
     ("PL1", "Allium tuberosum", "부추", "garlic chives", "P01"),
     ("PL2", "Osmanthus fragrans Lour.", "금목서(fragrant olive)", "Oleaceae", "P02"),
+    ("PL3", "Padina arborescens", "파디나(갈조류)", "brown alga", "P03"),
 ]
 
 # extract_id, 약칭, 이름, plant, 용매, 온도℃, 시간h, 수율%, 후처리, paper
 EXTRACTS = [
     ("E1", "ATE", "부추 추출물 (Allium tuberosum extract)", "PL1", "50% 에탄올 1:20", 100, 3, None, "동결건조", "P01", 2),
     ("E2", "OFWE", "금목서 꽃 물추출물 (Osmanthus fragrans water extract)", "PL2", "증류수", 95, 3, 35.5, "여과·감압농축", "P02", 2),
+    ("E3", "PAE", "파디나 에탄올 추출물 (Padina arborescens ethanolic extract)", "PL3", "70% 에탄올 1:10, 상온", None, 24, 15.08, "여과·원심·농축·동결건조", "P03", 3),
 ]
 
-COMPOUNDS = [("CP1", "acteoside")]
-EXTRACT_COMPOUND = [("E2", "CP1", 5.35, "% (w/w, HPLC 270 nm)", "P02", 3, "acteoside to be the major component")]
+COMPOUNDS = [("CP1", "acteoside"), ("CP2", "총페놀(TPC)")]
+EXTRACT_COMPOUND = [("E2", "CP1", 5.35, "% (w/w, HPLC 270 nm)", "P02", 3, "acteoside to be the major component"),
+                    ("E3", "CP2", 36, "mg GAE/g (Folin-Ciocalteu)", "P03", 3, "The TPC of PAE was 36 ± 0.15 mg GAE/g extract")]
 
 # system_id, 이름, 종류, 계통, 비고
 SYSTEMS = [
     ("S1", "C2C12 근관세포", "cell", "C2C12 (mouse myoblast→myotube)"),
     ("S2", "ICR 마우스", "animal", "ICR"),
     ("S3", "C57BL/6 마우스", "animal", "C57BL/6"),
+    ("S4", "제브라피시 유생", "animal", "Danio rerio, 5 dpf"),
 ]
 
 # condition_id, paper, extract, system, 유도(DEX), 추출물 투여, 기간/비고
@@ -39,6 +46,8 @@ CONDITIONS = [
     ("C2", "P01", "E1", "S2", "DEX 1 mg/kg/일 복강", "ATE 500 mg/kg 경구", "투여 3주(총 6주), 사다리 운동 병행"),
     ("C3", "P02", "E2", "S1", "DEX 10 μM", "OFWE 40·80 μg/mL", "분화 4일 근관"),
     ("C4", "P02", "E2", "S3", "DEX 10 mg/kg/일 복강 10일", "OFWE 100·200 mg/kg/일 경구", "OFWE 17일(DEX 1주 전부터), 군당 10마리"),
+    ("C5", "P03", "E3", "S1", "DEXA 100 μM 6일", "PAE 50–200 μg/mL 6일", "분화 6–7일 근관, 독성은 50–400 μg/mL 확인"),
+    ("C6", "P03", "E3", "S4", "DEXA 100 μM 2일", "PAE 50–200 μg/mL 2일 선처리", "5 dpf 유생, 군당 10마리"),
 ]
 
 # 효과 분류 (그래프 색상)
@@ -66,14 +75,14 @@ t("T14", "마커", "p70S6K", "p70 ribosomal S6 kinase", ["p70S6K", "p-p70S6K", "
 t("T15", "마커", "4EBP1", "4E-binding protein 1", ["4EBP1", "p-4EBP1", "4E-binding protein 1"], "T10", "syn", "")
 t("T04", "분류", "단백질 분해", "protein degradation", [], None, "deg", "분류 노드")
 t("T20", "경로", "유비퀴틴–프로테아솜계", "ubiquitin-proteasome system", ["ubiquitin proteasome system", "ubiquitin-proteasome system", "E3 ubiquitin ligase", "E3 ubiquitin ligases"], "T04", "deg", "")
-t("T21", "마커", "MuRF1", "muscle RING-finger protein-1", ["MuRF1", "MuRF-1", "muscle RING-finger protein-1"], "T20", "deg", "P01 MuRF-1, P02 MuRF1")
-t("T22", "마커", "atrogin-1", "muscle atrophy F-box", ["atrogin-1", "Atrogin-1", "muscle atrophy F-box"], "T20", "deg", "")
+t("T21", "마커", "MuRF1", "muscle RING-finger protein-1", ["MuRF1", "MuRF-1", "muscle RING-finger protein-1", "muscle Ring-finger protein 1"], "T20", "deg", "논문1 MuRF-1, 논문2 MuRF1")
+t("T22", "마커", "atrogin-1", "muscle atrophy F-box", ["atrogin-1", "Atrogin-1", "muscle atrophy F-box", "MAFbx"], "T20", "deg", "")
 t("T23", "마커", "FoxO3a", "forkhead box O3a", ["FoxO3a", "p-FoxO3a", "forkhead box O3a"], "T04", "deg", "P02만 측정. Akt 인산화가 핵 이동을 막음")
 t("T24", "마커", "myostatin", "myostatin", ["myostatin", "Myostatin", "Mstn"], "T04", "deg", "P02만 측정. P01은 논의에서만 언급")
 t("T05", "분류", "근분화·근섬유", "myogenic differentiation", [], None, "syn", "분류 노드")
 t("T31", "마커", "MyoD", "myoblast determination protein 1", ["MyoD", "myoblast determination protein"], "T05", "syn", "")
 t("T32", "마커", "myogenin", "myogenin (MyoG)", ["myogenin", "MyoG"], "T05", "syn", "P01 myogenin, P02 MyoG")
-t("T33", "마커", "MHC", "myosin heavy chain", ["MHC", "myosin heavy chain"], "T05", "syn", "")
+t("T33", "마커", "MHC", "myosin heavy chain", ["MHC", "MyHC", "myosin heavy chain"], "T05", "syn", "")
 t("T34", "마커", "근섬유 type 2", "type 2 muscle fiber (Myh2/1/4)", ["type 2", "Myh2"], "T05", "syn", "P01 만 측정(Myh 계열 mRNA). MHC 와 관련어")
 t("T06", "분류", "IGF-1 신호", "IGF-1 signaling", [], None, "syn", "분류 노드")
 t("T35", "마커", "IGF-1R", "IGF-1 receptor", ["IGF-1R", "IGF-1 receptor"], "T06", "syn", "")
@@ -94,12 +103,20 @@ t("T62", "마커", "근섬유 단면적(CSA)", "cross-sectional area", ["CSA", "
 t("T63", "마커", "악력", "grip strength", ["grip strength"], "T09", "phe", "")
 t("T64", "마커", "운동 지구력", "exercise capacity / endurance", ["running distance", "exercise endurance", "running capacity"], "T09", "phe", "P02 트레드밀")
 t("T65", "마커", "체중", "body weight", ["body weight"], "T09", "phe", "")
+t("T66", "마커", "운동성(이동 거리·활동 시간)", "locomotor activity", ["locomotor activity", "swimming distance", "active time"], "T09", "phe", "논문3 제브라피시 행동 지표")
+t("T67", "마커", "근관 직경·길이", "myotube diameter and length", ["myotube diameter", "myotube formation"], "T09", "phe", "논문3 면역형광")
+t("T68", "마커", "안전성 지표(생존율·체장·심박)", "survival, body length, heart rate", ["survival rate", "body length", "heart rate"], "T09", "phe", "논문3 제브라피시")
+t("T69", "마커", "세포 생존율", "cell viability", ["cell viability"], "T09", "phe", "논문3 CCK-8")
 t("T70", "원료", "부추", "Allium tuberosum", ["Allium tuberosum", "garlic chives", "AT"], None, None, "")
 t("T71", "추출물", "부추 추출물(ATE)", "Allium tuberosum extract", ["ATE", "Allium tuberosum extract"], "T70", None, "50% 에탄올 추출")
 t("T72", "원료", "금목서", "Osmanthus fragrans", ["Osmanthus fragrans", "fragrant olive", "O. fragrans"], None, None, "")
 t("T73", "추출물", "금목서 꽃 물추출물(OFWE)", "Osmanthus fragrans water extract", ["OFWE", "Osmanthus fragrans water extract"], "T72", None, "증류수 추출")
 t("T74", "성분", "acteoside", "acteoside", ["acteoside"], "T73", "cmp", "OFWE 표준화 지표 5.35%")
-t("T80", "유도제", "덱사메타손(DEX)", "dexamethasone", ["DEX", "dexamethasone"], None, None, "합성 글루코코르티코이드. 근위축 유도")
+t("T75", "추출물", "파디나 에탄올 추출물(PAE)", "Padina arborescens ethanolic extract", ["PAE", "Padina arborescens extract", "ethanolic extract"], "T76", None, "70% 에탄올 추출")
+t("T76", "원료", "파디나 아르보레센스", "Padina arborescens", ["Padina arborescens", "P. arborescens"], None, None, "갈조류")
+t("T77", "성분", "총페놀(TPC)", "total phenolic content", ["total phenolic content", "TPC"], "T75", "cmp", "Folin-Ciocalteu, mg GAE/g")
+t("T85", "시험계", "제브라피시 유생", "zebrafish larvae", ["zebrafish", "Danio rerio"], None, None, "논문3, 5 dpf")
+t("T80", "유도제", "덱사메타손(DEX)", "dexamethasone", ["DEX", "DEXA", "dexamethasone"], None, None, "합성 글루코코르티코이드. 근위축 유도")
 t("T81", "분류", "글루코코르티코이드", "glucocorticoids (GCs)", ["GCs", "glucocorticoids", "glucocorticoid"], None, None, "T80 의 상위어")
 T[-2]["bt"] = "T81"  # DEX → GCs
 t("T82", "시험계", "C2C12 근관세포", "C2C12 myotubes", ["C2C12", "C2C12 myotubes", "C2C12 myotube"], None, None, "")
@@ -179,3 +196,21 @@ f("P02", "C4", "T51", "down", "인산화 단백질", "OFWE considerably suppress
 q = "the expression levels of inflammatory cytokines, including TNF-α, IL-6, and IL-1β, were downregulated by OFWE treatment"
 for tm in ("T52", "T53", "T54"):
     f("P02", "C4", tm, "down", "mRNA", q, 8)
+
+# ---- P03 (PAE) — PDF 쪽 기준 ----
+q = "co-treatment with PAE effectively restored the modulation of the Akt/ mTOR pathway and upregulated the expression level of myogenic regulatory proteins in a concentration-dependent manner"
+for tm in ("T12", "T13", "T31", "T32"):
+    f("P03", "C5", tm, "up", "단백질(웨스턴)", q, 5)
+f("P03", "C5", "T12", "up", "인산화 단백질", "PAE treatment markedly enhanced Akt phosphorylation and increased mTOR", 5)
+f("P03", "C5", "T13", "up", "총 단백질(인산화 아님)", "PAE treatment markedly enhanced Akt phosphorylation and increased mTOR", 5)
+f("P03", "C5", "T31", "up", "단백질(웨스턴)", "Western blot analysis revealed that PAE treatment significantly upregulated MyoD", 5)
+f("P03", "C5", "T33", "up", "단백질(웨스턴)", "PAE treatment significantly upregulated MyHC protein synthesis compared with the untreated control", 4)
+f("P03", "C5", "T67", "up", "면역형광", "Treatment with PAE markedly enhanced myotube formation, as reflected by a dose-dependent increase in myotube diameter and length", 4)
+f("P03", "C5", "T33", "up", "단백질(웨스턴)", "co-treatment with PAE restored MyHC protein levels to near-control values", 5)
+f("P03", "C5", "T67", "up", "면역형광", "these reductions were effectively reversed by PAE in a dose- dependent manner", 5)
+q = "the observed dose-dependent reduction of MuRF1 and Atrogin-1 expression levels strongly indicates suppressed UPS activity"
+f("P03", "C5", "T21", "down", "단백질(웨스턴)", q, 5)
+f("P03", "C5", "T22", "down", "단백질(웨스턴)", q, 5)
+f("P03", "C5", "T69", "ns", "CCK-8", "did not significantly reduce cell viability compared with the untreated control", 4)
+f("P03", "C6", "T66", "up", "행동(영상 분석)", "the active time and total swimming distance were markedly increased in the PAE-treatment groups compared with the DEXA group", 5)
+f("P03", "C6", "T68", "ns", "생존율·체장·심박", "PAE did not cause cardiotoxicity or developmental abnormalities in zebrafish", 5)
