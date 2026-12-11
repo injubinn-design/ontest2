@@ -1,11 +1,24 @@
 <!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>식물 추출물·근위축 온톨로지</title>
-<style>body{font-family:'Malgun Gothic',system-ui,sans-serif;max-width:720px;margin:48px auto;padding:0 20px;color:#0f172a;line-height:1.7}
-a.card{display:block;border:1px solid #d1d5db;border-radius:10px;padding:14px 18px;margin:12px 0;text-decoration:none;color:inherit}a.card:hover{background:#f3f4f6}
-b{font-size:18px}span{color:#64748b;font-size:14px}</style>
-<h1>식물 추출물·근위축 온톨로지</h1>
-<p>논문 2편(P01 부추 추출물, P02 금목서 꽃 추출물)에서 뽑은 사실 63건을 정리했습니다.</p>
-<a class="card" href="graph.html"><b>지식그래프</b><br><span>추출물 → 발견 → 마커 → 시험계. 점·선을 누르면 원문 근거.</span></a>
-<a class="card" href="thesaurus.html"><b>시소러스</b><br><span>표기가 다른 이름을 하나로 묶은 용어 50개.</span></a>
-<a class="card" href="erd.html"><b>ERD</b><br><span>표 11개 구조. 발견(finding)이 중심.</span></a>
-<p><span>데이터: 발견.csv · 시소러스.csv · 온톨로지.sqlite · schema.sql. 설명은 README.md.</span></p></html>
+<title>근위축 식물 추출물 — 관계 그래프</title>
+<style>
+*{box-sizing:border-box}body{margin:0;height:100vh;display:flex;flex-direction:column;font-family:'Malgun Gothic','Apple SD Gothic Neo',system-ui,sans-serif;color:#0f172a}
+header{padding:14px 26px 0}h1{margin:0;font-size:26px;letter-spacing:-.3px}p{margin:5px 0 0;color:#4b5563;font-size:14.5px}
+nav{display:flex;gap:4px;padding:10px 26px 0;border-bottom:1px solid #e5e7eb}
+nav button{border:0;background:none;font:inherit;font-size:16px;padding:9px 20px;cursor:pointer;color:#475569;border-bottom:3px solid transparent;margin-bottom:-1px}
+nav button:hover{color:#0f172a}nav button.on{color:#2563eb;font-weight:700;border-bottom-color:#2563eb}
+main{flex:1;min-height:0;position:relative}iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:none;background:#fff}iframe.on{display:block}
+</style>
+<header><h1>근위축 식물 추출물 — 관계 그래프</h1>
+<p>논문 2편(P01 부추 추출물 · P02 금목서 꽃 추출물)에서 뽑은 발견 62건과 성분 1건. 점이나 선을 누르면 근거 쪽과 원문 문장이 나옵니다.</p></header>
+<nav id="tabs"><button data-t="graph">그래프</button><button data-t="thesaurus">시소러스</button><button data-t="erd">ERD</button><button data-t="list">목록</button></nav>
+<main>
+<iframe id="graph" data-src="graph.html?embed"></iframe><iframe id="thesaurus" data-src="thesaurus.html"></iframe>
+<iframe id="erd" data-src="erd.html"></iframe><iframe id="list" data-src="list.html"></iframe>
+</main>
+<script>
+function show(t){document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+  document.querySelectorAll('iframe').forEach(f=>{const on=f.id===t;f.classList.toggle('on',on);if(on&&!f.src)f.src=f.dataset.src});
+  history.replaceState(null,'','#'+t)}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.t));
+show(['graph','thesaurus','erd','list'].includes(location.hash.slice(1))?location.hash.slice(1):'graph');
+</script></html>

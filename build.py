@@ -301,3 +301,24 @@ h1{{margin:0;font-size:22px}}p{{margin:6px 0 0;color:#475569;font-size:14px}}mai
 <main>{''.join(tree(r) for r in roots)}</main></html>"""
 (HERE / "thesaurus.html").write_text(th, encoding="utf-8")
 print("thesaurus.html", len(th))
+
+# ---------- 8. list.html (목록 탭) ----------
+rows = "".join(
+    f'<tr data-p="{x["paper"]}" data-c="{x["cat"] if "cat" in x else cat_of(x["term"])}"><td>{x["id"]}</td><td>{x["paper"]}</td>'
+    f'<td>{_h.escape(next(e[1] for e in EXTRACTS if e[0]==x["ext"]))}</td><td>{_h.escape(next(s[1] for s in SYSTEMS if s[0]==x["sys"]))}</td>'
+    f'<td><b>{_h.escape(term[x["term"]]["ko"])}</b></td><td class="d">{DIR[x["dir"]]}</td><td>{_h.escape(x["level"])}</td><td>p.{x["page"]}</td>'
+    f'<td class="q">{_h.escape(x["quote"])}</td></tr>' for x in F)
+lh = f"""<!doctype html><html lang="ko"><meta charset="utf-8"><title>목록</title>
+<style>body{{margin:0;font-family:'Malgun Gothic',system-ui,sans-serif;color:#0f172a}}.top{{position:sticky;top:0;background:#fff;padding:12px 22px;border-bottom:1px solid #e5e7eb;display:flex;gap:10px;align-items:center;flex-wrap:wrap}}
+input{{padding:7px 12px;border:1px solid #d1d5db;border-radius:8px;font:inherit;width:260px}}button{{border:1.5px solid #374151;background:#fff;border-radius:999px;padding:4px 13px;font:inherit;cursor:pointer}}button.off{{opacity:.35}}
+table{{border-collapse:collapse;width:100%;font-size:13.5px}}th{{text-align:left;background:#f8fafc;padding:8px 10px;border-bottom:1px solid #e5e7eb;position:sticky;top:57px}}
+td{{padding:7px 10px;border-bottom:1px solid #f1f5f9;vertical-align:top}}td.d{{font-size:18px;text-align:center}}td.q{{color:#475569;max-width:520px}}tr:hover{{background:#f8fafc}}</style>
+<div class="top"><input id="q" placeholder="마커·추출물·문장 검색"><span id="bp"></span><span id="n" style="color:#64748b;font-size:14px"></span></div>
+<table><thead><tr><th>ID</th><th>논문</th><th>추출물</th><th>시험계</th><th>마커</th><th>방향</th><th>수준</th><th>쪽</th><th>근거(원문)</th></tr></thead><tbody>{rows}</tbody></table>
+<script>
+const on=new Set(['P01','P02']),tr=[...document.querySelectorAll('tbody tr')],q=document.getElementById('q');
+function run(){{const s=q.value.trim().toLowerCase();let n=0;tr.forEach(r=>{{const ok=on.has(r.dataset.p)&&(!s||r.textContent.toLowerCase().includes(s));r.style.display=ok?'':'none';n+=ok}});document.getElementById('n').textContent=n+'건'}}
+['P01','P02'].forEach(p=>{{const b=document.createElement('button');b.textContent=p;b.onclick=()=>{{on.has(p)?on.delete(p):on.add(p);b.classList.toggle('off');run()}};document.getElementById('bp').appendChild(b)}});
+q.oninput=run;run();</script></html>"""
+(HERE / "list.html").write_text(lh, encoding="utf-8")
+print("list.html", len(F), "rows")

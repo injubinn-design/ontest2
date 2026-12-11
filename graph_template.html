@@ -51,6 +51,7 @@ text{font-family:inherit;user-select:none}
   <aside id="side"></aside>
 </main>
 <script>
+if(location.search.includes('embed'))document.querySelector('header').style.display='none';
 const D = /*__DATA__*/null;
 const SYM = {up:'↑',down:'↓',ns:'＝',info:'•'};
 const DIRTXT = {up:'증가/회복',down:'감소/억제',ns:'유의한 변화 없음',info:'정보'};
