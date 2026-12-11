@@ -233,7 +233,7 @@ lx = ""
 for i, (nm, col) in enumerate(legend):
     lx += f'<rect x="{30+i*215}" y="880" width="14" height="14" rx="3" fill="{col}" stroke="#334155"/><text x="{50+i*215}" y="892" font-size="12" fill="#334155">{nm}</text>'
 erd = f"""<!doctype html><html lang="ko"><meta charset="utf-8"><title>ERD — 식물 추출물·근위축 온톨로지</title>
-<style>body{{margin:0;font-family:'Malgun Gothic',system-ui,sans-serif;color:#3b3a36;background:#fbf8f1}}
+<style>body{{margin:0;font-family:'Malgun Gothic',system-ui,sans-serif;color:#3b3a36;background:#fdfbf7}}
 header{{padding:18px 28px;border-bottom:1px solid #e8e1d2}}h1{{margin:0;font-size:22px}}p{{margin:6px 0 0;color:#475569;font-size:14px}}
 .w{{overflow:auto;padding:10px}}.note{{padding:0 28px 22px;color:#475569;font-size:13px;line-height:1.7}}code{{background:#f1f5f9;padding:1px 5px;border-radius:4px}}</style>
 <header><h1>ERD — 논문 3편(논문1·2·3)에서 뽑은 근위축 온톨로지</h1>
@@ -328,7 +328,7 @@ roots = [x["id"] for x in T if not x["bt"]]
 order = {"질환": 0, "분류": 1, "경로": 1, "원료": 2, "유도제": 3, "시험계": 4, "개념": 5}
 roots.sort(key=lambda i: (order.get(term[i]["kind"], 9), i))
 th = f"""<!doctype html><html lang="ko"><meta charset="utf-8"><title>시소러스 — 식물 추출물·근위축</title>
-<style>body{{margin:0;font-family:'Malgun Gothic',system-ui,sans-serif;color:#3b3a36;background:#fbf8f1}}header{{padding:18px 28px;border-bottom:1px solid #e8e1d2}}
+<style>body{{margin:0;font-family:'Malgun Gothic',system-ui,sans-serif;color:#3b3a36;background:#fdfbf7}}header{{padding:18px 28px;border-bottom:1px solid #e8e1d2}}
 h1{{margin:0;font-size:22px}}p{{margin:6px 0 0;color:#475569;font-size:14px}}main{{padding:14px 28px 40px;max-width:980px}}
 .t{{padding:6px 0 4px;border-bottom:1px solid #efe9db}}.en{{color:#64748b;font-size:13px}}.k{{font-size:11px;border:1px solid #cbd5e1;border-radius:999px;padding:0 7px;color:#475569;margin-left:4px}}
 .c{{font-size:11px;color:#4a4740;border-radius:999px;padding:1px 8px;margin-left:4px}}.id{{font-size:11px;color:#94a3b8;margin-left:6px}}
@@ -349,7 +349,7 @@ rows = "".join(
     f'<td><b>{_h.escape(term[x["term"]]["ko"])}</b></td><td class="d">{DIR[x["dir"]]}</td><td>{_h.escape(x["level"])}</td><td>p.{x["page"]}</td>'
     f'<td class="q">{_h.escape(x["quote"])}</td></tr>' for x in F)
 lh = f"""<!doctype html><html lang="ko"><meta charset="utf-8"><title>목록</title>
-<style>body{{margin:0;font-family:'Malgun Gothic',system-ui,sans-serif;color:#3b3a36;background:#fbf8f1}}.top{{position:sticky;top:0;background:#fbf8f1;padding:12px 22px;border-bottom:1px solid #e8e1d2;display:flex;gap:10px;align-items:center;flex-wrap:wrap}}
+<style>body{{margin:0;font-family:'Malgun Gothic',system-ui,sans-serif;color:#3b3a36;background:#fdfbf7}}.top{{position:sticky;top:0;background:#fdfbf7;padding:12px 22px;border-bottom:1px solid #e8e1d2;display:flex;gap:10px;align-items:center;flex-wrap:wrap}}
 input{{padding:7px 12px;border:1px solid #d1d5db;border-radius:8px;font:inherit;width:260px}}button{{border:1.5px solid #374151;background:#fff;border-radius:999px;padding:4px 13px;font:inherit;cursor:pointer}}button.off{{opacity:.35}}
 table{{border-collapse:collapse;width:100%;font-size:13.5px}}th{{text-align:left;background:#f4efe3;padding:8px 10px;border-bottom:1px solid #e5e7eb;position:sticky;top:57px}}
 td{{padding:7px 10px;border-bottom:1px solid #efe9db;vertical-align:top}}td.d{{font-size:18px;text-align:center}}td.q{{color:#475569;max-width:520px}}tr:hover{{background:#f6f1e5}}</style>
