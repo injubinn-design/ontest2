@@ -12,8 +12,8 @@ main{flex:1;min-height:0;position:relative}iframe{position:absolute;inset:0;widt
 <p>논문 2편(P01 부추 추출물 · P02 금목서 꽃 추출물)에서 뽑은 발견 62건과 성분 1건. 점이나 선을 누르면 근거 쪽과 원문 문장이 나옵니다.</p></header>
 <nav id="tabs"><button data-t="graph">그래프</button><button data-t="thesaurus">시소러스</button><button data-t="erd">ERD</button><button data-t="list">목록</button></nav>
 <main>
-<iframe id="graph" data-src="graph.html?embed"></iframe><iframe id="thesaurus" data-src="thesaurus.html"></iframe>
-<iframe id="erd" data-src="erd.html"></iframe><iframe id="list" data-src="list.html"></iframe>
+<iframe id="graph" data-src="graph.html?embed&v=4"></iframe><iframe id="thesaurus" data-src="thesaurus.html?v=4"></iframe>
+<iframe id="erd" data-src="erd.html?v=4"></iframe><iframe id="list" data-src="list.html?v=4"></iframe>
 </main>
 <script>
 function show(t){document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
